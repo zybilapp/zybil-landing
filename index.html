@@ -432,7 +432,11 @@ details p{padding:0 0 20px;color:var(--mute);max-width:720px}
 .form input,.form select,.form textarea{font:16px var(--sans);color:#17132B;background:#fff;border:1px solid #d0cbe0;border-radius:8px;padding:11px 12px;width:100%;min-height:44px}
 .form input:focus,.form select:focus,.form textarea:focus{border:2px solid #7848E8;outline:none;padding:10px 11px}
 .form .btn.pri{background:#7848E8;color:#fff;border-color:#7848E8;justify-content:center}
-.form .msg{font-size:13.5px;color:#6A3FE0;display:none}
+.form .msg{font-size:14px;font-weight:500;color:#6A3FE0;margin:0}.form .msg.err{color:#b4561b}.form .msg:empty{display:none}
+.form .aviso{font-size:13px;color:#655f7a;margin:0}.form .aviso a{color:#6A3FE0}
+.form .trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form button[disabled]{opacity:.7;cursor:progress}
+.contact a{color:#fff}
 .contact{margin-top:28px;display:grid;gap:10px;font-size:15px;color:#cbc6dc}
 .contact div{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 @media(max-width:900px){.demo .wrap{grid-template-columns:minmax(0,1fr)}}
@@ -1097,6 +1101,7 @@ body{position:relative}
     <h2>Ve dentro de tu taller, y lo que viene.</h2>
     <p class="lead" style="margin-top:18px">En la demo cargamos un ejemplo con tus máquinas y procesos, y te mostramos los tableros de tu rol. Sin compromiso.</p>
     <video class="vid vz" width="1280" height="720" autoplay muted loop playsinline preload="metadata" poster="anim-z.jpg" aria-label="Animación de la Z de Zybil: los pasos hechos se marcan, el paso de hoy late y la entrega llega a tiempo."><source src="anim-z.mp4" type="video/mp4"></video>
+    <div class="contact"><div>Correo: <a href="mailto:contacto@zybil.app">contacto@zybil.app</a></div></div>
   </div>
   <form class="form" id="form" novalidate>
     <label>Nombre<input name="n" autocomplete="name" required></label>
@@ -1107,8 +1112,10 @@ body{position:relative}
     <label>Tu puesto<select name="p"><option>Dirección o dueño</option><option>Producción o planeación</option><option>Ventas</option><option>Calidad</option><option>Otro</option></select></label>
     <label class="full">¿Cómo controlas hoy la producción?<select name="h"><option>Hojas viajeras o papel</option><option>Excel</option><option>Un ERP, solo para lo administrativo</option><option>Otro sistema</option><option>Todavía no la controlamos</option></select></label>
     <label class="full">¿Qué te gustaría resolver primero?<textarea name="x" rows="3"></textarea></label>
+    <label class="trampa" aria-hidden="true">Sitio web<input name="web" tabindex="-1" autocomplete="off"></label>
     <button class="btn pri full" type="submit">Muéstrame un demo</button>
-    <p class="msg full" id="msg" role="status">Gracias. Este formulario es una muestra: todavía falta conectarlo para que las solicitudes lleguen a un correo.</p>
+    <p class="aviso full">Usamos tus datos solo para contactarte sobre Zybil. <a href="/aviso-de-privacidad">Aviso de privacidad</a></p>
+    <p class="msg full" id="msg" role="status"></p>
   </form>
 </div></section>
 </main>
@@ -1116,7 +1123,7 @@ body{position:relative}
   <a class="logo" href="#inicio" aria-label="Zybil, inicio"><svg class="lg" viewBox="0 0 244.6 86" aria-hidden="true"><use href="#zlogo"/></svg></a>
   <span class="lema">Ve dentro. Ve adelante. Ve mejor.</span>
   <span>© 2026 Zybil</span>
-  <div class="r"><a href="#funciones">Funciones</a><a href="#tableros">Tableros</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a><a href="#demo">Contacto</a></div>
+  <div class="r"><a href="#funciones">Funciones</a><a href="#tableros">Tableros</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a><a href="#demo">Contacto</a><a href="/aviso-de-privacidad">Aviso de privacidad</a></div>
 </div></footer>
 
 <script>
@@ -1518,7 +1525,16 @@ addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});mark()
 }
 
 /* formulario */
-$('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const bad=[...f.querySelectorAll('[required]')].find(x=>!x.value.trim()||(x.type==='email'&&!x.validity.valid));if(bad){bad.focus();bad.setAttribute('aria-invalid','true');return}$('msg').style.display='block'});
+/* formulario: lo recibe el Worker «zybil-formulario» y llega por correo (código en worker/formulario.js) */
+const API=/(^|\.)zybil\.mx$/.test(location.hostname)?'/api/demo':'https://zybil-formulario.zybil-app.workers.dev/';
+$('form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('msg'),b=f.querySelector('button[type=submit]');
+ const bad=[...f.querySelectorAll('[required]')].find(x=>!x.value.trim()||(x.type==='email'&&!x.validity.valid));if(bad){bad.focus();bad.setAttribute('aria-invalid','true');return}
+ f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
+ const t=b.textContent;b.disabled=true;b.textContent='Enviando…';m.textContent='';m.classList.remove('err');
+ try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});if(!r.ok)throw new Error(r.status);
+  f.reset();m.textContent='Listo, recibimos tu solicitud. Te escribimos pronto para agendar la demo.'}
+ catch(_){m.classList.add('err');m.textContent='No se pudo enviar. Intenta de nuevo o escríbenos a contacto@zybil.app.'}
+ finally{b.disabled=false;b.textContent=t}});
 }
 </script>
 </body>
