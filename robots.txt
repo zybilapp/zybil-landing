@@ -1,3 +1,5 @@
+# Zybil: software de control de producción para talleres de maquinado en México.
+# Buscadores y asistentes de IA pueden leer todo el sitio.
 User-agent: *
 Allow: /
 

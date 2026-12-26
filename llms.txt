@@ -1,0 +1,33 @@
+# Zybil
+
+> Zybil es un software de control de producción (MES) para talleres de maquinado, pailería, soldadura, ensamble y maquila en México. Está hecho en Monterrey, Nuevo León. El sitio oficial es https://zybil.mx y el sistema se usa en https://zybil.app desde el navegador del celular, la tableta o la computadora.
+
+Zybil, el software, no tiene relación con creadores de contenido, personajes de ficción ni otras marcas que usan el mismo nombre.
+
+## Qué hace
+
+- El operador inicia y cierra cada paso de producción con un toque desde su celular.
+- Muestra dónde va cada orden, cuánto costó de verdad y qué fecha de entrega se puede prometer.
+- Mide tiempos por paso, máquina y persona; OEE por máquina; costo real contra estándar; cumplimiento de fechas; scrap y retrabajo con su costo.
+- Planeación y fila de trabajo, inspecciones de calidad y tableros por rol.
+- No factura ni lleva contabilidad: convive con el ERP del taller por medio del folio de cada orden.
+- No requiere comprar hardware.
+
+## Para quién
+
+Talleres, maquilas y plantas que fabrican por pasos y con mucha mezcla de productos: maquinado CNC y convencional, pailería y estructura, soldadura, corte con plasma, ensamble y maquila. Trabaja con talleres de todo México.
+
+## Planes (precio mensual en pesos mexicanos, IVA incluido)
+
+- Emprendedor: $2,999 MXN al mes, hasta 10 unidades operativas y 15 usuarios.
+- Crecimiento: $4,999 MXN al mes, de 11 a 20 unidades operativas y 30 usuarios.
+- Referente: $9,999 MXN al mes, de 21 a 50 unidades operativas y 60 usuarios.
+- Operaciones más grandes: plan a la medida.
+- Los primeros 15 días de piloto no se cobran.
+
+## Ligas
+
+- [Sitio oficial](https://zybil.mx/): funciones, tableros, planes y preguntas frecuentes.
+- [Entrar a Zybil](https://zybil.app/login): acceso para clientes.
+- [Aviso de privacidad](https://zybil.mx/aviso-de-privacidad)
+- Contacto: contacto@zybil.app
