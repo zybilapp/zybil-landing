@@ -1,6 +1,11 @@
 /* Traducciones de la página de Zybil. Se genera con i18n_src.py; el texto base está en español. */
 window.ZI18N={
 "en": {
+"Ve adentro, ve más lejos, ve mejor.": "See inside, see further, see better.",
+"Ve adentro de tu taller, ve más lejos, ve mejor.": "See inside your shop, see further, see better.",
+"Adentro": "Inside",
+"Más lejos": "Further",
+"Adentro y más lejos": "Inside and further",
 "Registro en piso desde el celular, sin comprar hardware": "Shop floor tracking from a phone, no hardware to buy",
 "Problemas": "Problems",
 "Cómo funciona": "How it works",
@@ -632,6 +637,11 @@ window.ZI18N={
 "Sin el costo real ni la fila de cada máquina, el margen y la fecha se adivinan.": "Without the real cost or each machine's queue, margin and dates are guesses."
 },
 "pt": {
+"Ve adentro, ve más lejos, ve mejor.": "Veja por dentro, veja mais longe, veja melhor.",
+"Ve adentro de tu taller, ve más lejos, ve mejor.": "Veja por dentro da sua oficina, veja mais longe, veja melhor.",
+"Adentro": "Por dentro",
+"Más lejos": "Mais longe",
+"Adentro y más lejos": "Por dentro e mais longe",
 "Registro en piso desde el celular, sin comprar hardware": "Registro no chão de fábrica pelo celular, sem comprar hardware",
 "Cómo funciona": "Como funciona",
 "Funciones": "Funções",
