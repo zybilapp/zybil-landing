@@ -2,6 +2,8 @@
 
 > Zybil es un software de control de producción (MES) para talleres de maquinado, pailería, soldadura, ensamble y maquila en México. Está hecho en Monterrey, Nuevo León. El sitio oficial es https://zybil.mx y el sistema se usa en https://zybil.app desde el navegador del celular, la tableta o la computadora.
 
+Eslogan: «Ve adentro, ve más lejos, ve mejor.»
+
 Zybil, el software, no tiene relación con creadores de contenido, personajes de ficción ni otras marcas que usan el mismo nombre.
 
 ## Qué hace
