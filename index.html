@@ -1581,7 +1581,7 @@ if(document.documentElement.classList.contains('js-anim')){
   const wr=document.querySelector('main .wrap,section .wrap')||document.body,cs=getComputedStyle(wr),r=wr.getBoundingClientRect();
   const cl=Math.max(0,r.left+parseFloat(cs.paddingLeft)),L=Math.max(7,Math.round(cl-Math.min(56,cl/2))),R=W-L;
   /* cruces horizontales en el espacio vacío entre secciones */
-  const bl=[...document.body.children].filter(e=>e.matches('header,section,.strip,footer'));
+  const bl=[...document.querySelectorAll('body>header,body>footer,main>section,main>.strip')];/* las secciones viven dentro de <main> */
   const y0=vh*.5,yE=Math.max(y0+300,H-vh*.5);const xs=[];
   for(let i=1;i<bl.length;i++){const a=bl[i-1],b=bl[i],top=b.getBoundingClientRect().top+scrollY;
    const pb=parseFloat(getComputedStyle(a).paddingBottom)||0,pt=parseFloat(getComputedStyle(b).paddingTop)||0;
