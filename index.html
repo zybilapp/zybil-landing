@@ -753,6 +753,154 @@ body{position:relative}
 .askr .ex .cap{font-size:12px;color:var(--mute);margin-top:10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:800px){.askr{grid-template-columns:minmax(0,1fr)}.ask{padding:22px}}
+
+/* ===== interactividad: calculadora, diagnóstico ISO, puntitos y movimiento (dic 2026) ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.golink{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-weight:500;color:var(--mintd);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.dk .golink{color:#c9b6ff}
+.golink svg{width:14px;height:14px;transition:transform .25s}.golink:hover svg{transform:translateX(4px)}
+
+/* calculadora */
+.calc .cl{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+.calc .cout{grid-column:2;grid-row:1;position:sticky;top:88px;border-radius:16px;padding:28px;background:linear-gradient(160deg,rgba(149,102,255,.22),rgba(149,102,255,.06) 55%,rgba(255,255,255,.02));border:1px solid rgba(201,182,255,.28);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.calc .cin{grid-column:1;grid-row:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.calc .cf{margin:0;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.04);padding:20px;display:grid;gap:4px;align-content:start;transition:border-color .3s,background .3s}
+.calc .cf:focus-within{border-color:rgba(201,182,255,.55);background:rgba(149,102,255,.08)}
+.calc .cf.w2{grid-column:1/-1}
+.calc .cf.w2 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.calc legend{float:left;width:100%;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-weight:600;font-size:17px;color:#fff;margin-bottom:4px}
+.calc legend+*{clear:both}
+.calc legend .stot{margin-left:auto;font:500 14px var(--mono);color:#c9b6ff;letter-spacing:-.02em}
+.calc .adtag2{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#ffe08a;border:1px solid rgba(255,224,138,.4);border-radius:99px;padding:2px 8px}
+.calc label{display:block;margin-top:12px;color:#b9b2d0;font-size:14px;line-height:1.35}
+.calc label .cu{font:500 12px var(--mono);color:#8f88aa;margin-left:4px}
+.calc label output{float:right;font:500 14px var(--mono);color:#fff;margin-left:8px}
+.calc input[type=number]{width:100%;height:46px;margin-top:6px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:rgba(10,8,22,.55);color:#fff;font:500 17px var(--mono);padding:0 14px;letter-spacing:-.02em}
+.calc input[type=number]:focus{outline:none;border-color:#b49bff;box-shadow:0 0 0 3px rgba(149,102,255,.35)}
+.calc input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;margin:6px 0 0;background:transparent;cursor:pointer;--p:20%}
+.calc input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,#9566FF var(--p),rgba(255,255,255,.14) var(--p))}
+.calc input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,#9566FF var(--p),rgba(255,255,255,.14) var(--p))}
+.calc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#8a5cf6;border:3px solid #fff;margin-top:-8px;box-shadow:0 0 0 6px rgba(149,102,255,.25);transition:box-shadow .2s}
+.calc input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#8a5cf6;border:3px solid #fff;box-shadow:0 0 0 6px rgba(149,102,255,.25)}
+.calc input[type=range]:hover::-webkit-slider-thumb,.calc input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 10px rgba(149,102,255,.3)}
+.calc input[type=range]:focus-visible{outline:2px solid #b49bff;outline-offset:2px;border-radius:6px}
+.calc .cf .hint{color:#8f88aa;font-size:13px;margin-top:10px}
+.calc .cf.rec{grid-column:1/-1;background:rgba(149,102,255,.1);border-color:rgba(201,182,255,.3)}
+.calc .cf.rec label{font-size:16px;color:#fff;margin-top:0}
+.calc .cout .k1{color:#cbc6dc;font-size:15px}
+.calc .ctot{display:block;font:500 clamp(40px,5.4vw,62px)/1.05 var(--mono);letter-spacing:-.05em;color:#fff;margin:6px 0 4px;background:linear-gradient(120deg,#fff 30%,#c9b4ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.calc .ctot small{font-size:.3em;letter-spacing:0;-webkit-text-fill-color:#b9b2d0;margin-left:6px}
+.calc .k2{color:#a29cb8;font-size:14px}
+.calc .cbars{display:grid;gap:9px;margin:22px 0 4px}
+.calc .cb{display:grid;grid-template-columns:7.5em minmax(0,1fr) 6.6em;gap:10px;align-items:center;font-size:13.5px;color:#cbc6dc}
+.calc .cb i{display:block;height:10px;border-radius:5px;min-width:3px;transition:width .45s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 12px -2px currentColor}
+.calc .cb b{font:500 13px var(--mono);text-align:right;color:#fff}
+.calc .cplan{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);display:grid;gap:10px}
+.calc .cplan label{margin:0;color:#cbc6dc}
+.calc .cplan input{max-width:140px}
+.calc .cpl{font-size:14.5px;color:#cbc6dc}.calc .cpl b{color:#fff;font-weight:600}
+.calc .crt{display:flex;align-items:baseline;gap:12px;padding:14px 16px;border-radius:12px;background:rgba(10,8,22,.45);border:1px solid rgba(255,255,255,.08)}
+.calc .crt .x{font:500 34px/1 var(--mono);letter-spacing:-.04em;color:#ffe08a}
+.calc .crt span{font-size:13.5px;color:#cbc6dc;line-height:1.35}
+.calc .crt[hidden]{display:none}
+.calc .crt.low .x{color:#ffab70}
+.calc .cout .btn{margin-top:18px}
+.calc .cnote{margin-top:14px;color:#8f88aa;font-size:12.5px;line-height:1.45}
+.calc .bump{animation:bump .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{40%{transform:scale(1.04)}}
+@media(max-width:1000px){.calc .cl{grid-template-columns:minmax(0,1fr)}.calc .cout{grid-column:1;position:relative;top:0}.calc .cin{grid-row:2}}
+@media(max-width:620px){.calc .cin,.calc .cf.w2 .two{grid-template-columns:minmax(0,1fr)}.calc .cout{padding:22px}.calc .cb{grid-template-columns:6.4em minmax(0,1fr) 5.8em;font-size:13px}}
+
+/* diagnóstico ISO */
+.dgw{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:stretch}
+.dgc{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:32px;box-shadow:var(--sh);position:relative;overflow:hidden;min-height:360px;display:grid;align-content:start}
+.dgtop{display:flex;justify-content:space-between;align-items:center;gap:12px;font:500 13px var(--mono);color:var(--mute)}
+.dgseg{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:14px 0 26px}
+.dgseg i{height:5px;border-radius:3px;background:var(--line2);transition:background .35s}
+.dgseg i.y{background:var(--mint)}.dgseg i.p{background:linear-gradient(90deg,var(--mint) 50%,var(--line2) 50%)}.dgseg i.n{background:var(--warn);opacity:.7}.dgseg i.cur{background:var(--ink2)}
+.dgcl{display:inline-block;font:500 12px var(--mono);letter-spacing:.05em;color:var(--mintd);background:var(--mintbg);border-radius:99px;padding:4px 10px;margin-bottom:14px;justify-self:start}
+.dgq h3{font-size:clamp(21px,2.4vw,27px);line-height:1.25;letter-spacing:-.025em;font-weight:500;max-width:30ch}
+.dgq .why{color:var(--mute);font-size:15px;margin-top:10px;max-width:56ch}
+.dgans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.dgans button{min-height:58px;border-radius:12px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink);font:500 17px var(--sans);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:border-color .2s,background .2s,transform .2s}
+.dgans button:hover{border-color:var(--mint);transform:translateY(-2px)}
+.dgans button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.dgans button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#fff}
+.dgans button i{width:12px;height:12px;border-radius:50%;border:2px solid currentColor;display:block}
+.dgans button[data-v="1"] i{background:currentColor}.dgans button[data-v="0.5"] i{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.dgnav{display:flex;justify-content:space-between;align-items:center;margin-top:22px;min-height:24px}
+.dgnav button{background:none;border:0;padding:6px 0;color:var(--mute);font:500 14px var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.dgnav button:hover{color:var(--ink)}
+.dgq.in-r{animation:dgin .45s cubic-bezier(.2,.7,.2,1) both}.dgq.in-l{animation:dgin2 .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes dgin{from{opacity:0;transform:translateX(36px)}}@keyframes dgin2{from{opacity:0;transform:translateX(-36px)}}
+.dgside{background:var(--abyss);color:#ece9f5;border-radius:18px;padding:28px;display:grid;justify-items:center;align-content:center;gap:16px;position:relative;overflow:hidden;text-align:center}
+.dgside::before{content:"";position:absolute;inset:-40% -40% auto auto;width:300px;height:300px;border-radius:50%;background:radial-gradient(closest-side,rgba(149,102,255,.4),transparent)}
+.ring{position:relative;width:170px;height:170px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .bgc{fill:none;stroke:rgba(255,255,255,.1);stroke-width:12}
+.ring .fgc{fill:none;stroke:url(#dgGrad);stroke-width:12;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1)}
+.ring .pv{position:absolute;inset:0;display:grid;place-content:center;font:500 40px/1 var(--mono);letter-spacing:-.05em;color:#fff}
+.ring .pv small{display:block;font:500 11px var(--mono);letter-spacing:.08em;color:#a29cb8;text-transform:uppercase;margin-top:6px}
+.dgnodes{display:grid;grid-template-columns:repeat(5,14px);gap:10px;position:relative}
+.dgnodes i{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.3);transition:background .35s,border-color .35s,transform .35s}
+.dgnodes i.y{background:#9566FF;border-color:#c9b4ff;transform:scale(1.1)}.dgnodes i.p{background:linear-gradient(90deg,#9566FF 50%,transparent 50%);border-color:#c9b4ff}.dgnodes i.n{border-color:#ffab70}
+.dgside p{position:relative;color:#b9b2d0;font-size:14px;max-width:24ch}
+.dgres{display:grid;gap:18px}
+.dgres .lvl{font-size:clamp(24px,2.8vw,32px);font-weight:500;letter-spacing:-.03em;line-height:1.15}
+.dgres .sum{color:var(--ink2);font-size:16px;max-width:62ch}
+.gaps{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
+.gaps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);animation:dgin .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--k)*.07s)}
+.gaps li .cl{grid-row:span 2;font:500 12px var(--mono);color:var(--mintd);background:var(--mintbg);border-radius:8px;padding:4px 8px;align-self:start}
+.gaps li b{font-weight:600}.gaps li span{color:var(--mute);font-size:14.5px}
+.gaps li.p .cl{color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+.dgok{color:var(--mute);font-size:14.5px}
+.dgact{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:6px}
+.dgact .btn.gh{border-color:var(--line2)}
+.dgmail{margin-top:8px;border:1.5px dashed var(--line2);border-radius:14px;padding:18px;display:grid;gap:12px}
+.dgmail h4{margin:0;font-size:16px;font-weight:600}
+.dgmail .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:10px;align-items:end}
+.dgmail label{display:grid;gap:5px;font-size:13px;color:var(--mute);font-weight:500}
+.dgmail input{font:16px var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
+.dgmail input:focus{outline:2px solid var(--mint);outline-offset:0}
+.dgmail .pend{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--warn)}
+.dgmail .msg2{font-size:14px;color:var(--mintd);font-weight:500}.dgmail .msg2:empty{display:none}
+.dgnote{margin-top:18px;color:var(--mute);font-size:13.5px;max-width:80ch}
+@media(max-width:900px){.dgw{grid-template-columns:minmax(0,1fr)}.dgside{grid-row:1;grid-template-columns:auto minmax(0,1fr);justify-items:start;text-align:left;padding:20px}.dgside .ring{width:110px;height:110px;grid-row:span 2}.ring .pv{font-size:28px}.dgside p{max-width:none}}
+@media(max-width:560px){.dgc{padding:22px}.dgans{grid-template-columns:minmax(0,1fr)}.dgans button{min-height:52px}.dgmail .row2{grid-template-columns:minmax(0,1fr)}}
+@media print{
+ html.pdg body>*:not(main),html.pdg main>*:not(#diagnostico),html.pdg #diagnostico .sechead,html.pdg .dgside,html.pdg .dgact,html.pdg .dgmail,html.pdg #zbg,html.pdg canvas,html.pdg .zcur{display:none!important}
+ html.pdg #diagnostico{padding:0;background:#fff}html.pdg .dgw{display:block}html.pdg .dgc{border:0;box-shadow:none;padding:0}
+}
+
+/* puntitos de fondo: en el héroe reaccionan al cursor; en las secciones claras, una rejilla fija que se ilumina cerca del cursor */
+#hdots{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+#pdots{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
+
+/* tarjetas que se inclinan con el cursor, con un brillo que lo sigue */
+.tl{position:relative}
+.tl::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(149,102,255,.16),transparent 45%);opacity:0;transition:opacity .35s}
+.tl.tilting{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px)!important;transition:transform .15s ease-out,box-shadow .3s,opacity .7s!important;transition-delay:0s!important;box-shadow:var(--sh2)}
+.tl.tilting::after{opacity:1}
+.dk .tl::after,.plan.custom.tl::after{background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(201,182,255,.14),transparent 45%)}
+
+/* botones que se acercan al cursor */
+.mag{transition:translate .4s cubic-bezier(.2,.7,.2,1)}
+
+/* cursor que sigue: anillo con el punto de la Z */
+.zcur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid rgba(149,102,255,.75);pointer-events:none;z-index:200;opacity:0;transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s,opacity .3s;mix-blend-mode:normal}
+.zcur::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#9566FF;box-shadow:0 0 10px #9566FF}
+.zcur.on{opacity:1}
+.zcur.big{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(149,102,255,.12);border-color:rgba(149,102,255,.9)}
+.zcur.big::after{opacity:0}
+.zcur.dn{width:26px;height:26px;margin:-13px 0 0 -13px}
+
+/* transiciones al entrar: la línea antes de cada etiqueta y el título que se descubre */
+.js-anim .rv .eyebrow::before,.js-anim .eyebrow.rv::before{content:"";display:inline-block;vertical-align:middle;height:2px;width:0;margin-right:0;background:currentColor;border-radius:2px;transition:width .6s cubic-bezier(.2,.7,.2,1) .35s,margin .6s cubic-bezier(.2,.7,.2,1) .35s}
+.js-anim .rv.in .eyebrow::before,.js-anim .eyebrow.rv.in::before{width:24px;margin-right:10px}
+.js-anim .sechead.rv h2{clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.65,0,.35,1) .15s}
+.js-anim .sechead.rv.in h2{clip-path:inset(0 -4% -12% 0)}
+@media(prefers-reduced-motion:reduce){#hdots,#pdots,.zcur{display:none}}
 </style>
 </head>
 <body>
@@ -875,6 +1023,7 @@ body{position:relative}
   </div>
   <div class="probs" id="probs"><!--pre--><article class="prob"><h3>No sabes dónde va cada pedido</h3><p>La orden pasa por corte, soldadura, pintura y entrega. Para saber en qué paso va, alguien tiene que ir a preguntar a piso.</p><p class="fix">Cada partida muestra en qué proceso va, en qué máquina y quién la está trabajando, en el momento.</p></article><article class="prob"><h3>Costo real contra lo cotizado</h3><p>Sabes cuánto cotizaste, pero no cuánto te costó. El margen se descubre cuando ya no hay nada que hacer.</p><p class="fix">Cada partida junta su mano de obra real por área y máquina, más los conceptos de costo de tu empresa.</p></article><article class="prob"><h3>Máquinas detenidas sin explicación</h3><p>Una máquina parada puede ser falta de trabajo o trabajo esperando. Son problemas distintos con dueños distintos.</p><p class="fix">Cada paro pide su motivo, y lo que queda sin motivo se ve aparte.</p></article><article class="prob"><h3>Promesas que no se cumplen</h3><p>Ventas promete una fecha sin ver la fila. Planeación se entera después, y el cliente también.</p><div class="ev"><span class="big num">4 de 10</span><span>pedidos se prometieron antes de lo que el plan podía cumplir</span></div><p class="fix">La fecha de promesa se calcula con la fila real de cada máquina, y se mide qué tan precisa fue.</p></article><!--/pre--></div>
   <p class="note">Cifras redondeadas del taller donde nació Zybil, en sus primeros meses midiendo, sin nombres de clientes ni de personas.</p>
+  <a class="golink" href="#calculadora">Calcula cuánto le cuesta a tu taller <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
 </div></section>
 
 <section class="orc" id="ver"><div class="glow" aria-hidden="true"></div><div class="wrap">
@@ -1035,9 +1184,27 @@ body{position:relative}
       <h2>Llevar tu ISO 9001 es más fácil con Zybil.</h2>
       <p class="lead" style="margin-top:18px">Los registros que pide la norma salen de lo que tu taller ya captura al producir. Quejas, acciones correctivas, proveedores y capacitación viven en el mismo sistema, listos para enseñarlos en la auditoría sin armar carpetas.</p>
       <p class="big">Tu ISO 9001 al día mientras produces.</p>
+      <a class="golink" href="#diagnostico">Haz el diagnóstico de dos minutos <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
     </div>
     <ul class="isol"><li><i aria-hidden="true"></i><div><b>Lote de principio a fin</b><span>De qué lote o colada salió cada pieza, desde la recepción hasta la entrega. La nota y el certificado lo dicen.</span></div></li><li><i aria-hidden="true"></i><div><b>Instrumentos calibrados</b><span>Con qué instrumento se midió cada pieza, si su calibración estaba vigente y dónde está su certificado.</span></div></li><li><i aria-hidden="true"></i><div><b>Quejas y acciones correctivas</b><span>La queja, su causa y lo que se hizo. Otra persona la cierra cuando comprueba que funcionó.</span></div></li><li><i aria-hidden="true"></i><div><b>Proveedores y capacitación</b><span>Entregas a tiempo y rechazos de cada proveedor, y aviso cuando alguien toma una máquina en la que no está capacitado.</span></div></li><li><i aria-hidden="true"></i><div><b>Registro de cambios</b><span>Quién cambió qué, cuándo y qué decía antes, también el número de serie de cada pieza de tu cliente.</span></div></li></ul>
   </div>
+</div></section>
+
+<section class="band" id="diagnostico"><div class="wrap">
+  <div class="sechead">
+    <p class="eyebrow">Diagnóstico ISO 9001</p>
+    <h2>¿Qué tan listo está tu taller para una auditoría?</h2>
+    <p class="lead">Diez preguntas de sí o no, en dos minutos. Al final ves tu porcentaje y qué registros te faltan.</p>
+  </div>
+  <div class="dgw">
+    <div class="dgc" id="dgC" aria-live="polite"></div>
+    <div class="dgside" aria-hidden="true">
+      <div class="ring"><svg viewBox="0 0 120 120"><defs><linearGradient id="dgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9b4ff"/><stop offset="1" stop-color="#7848E8"/></linearGradient></defs><circle class="bgc" cx="60" cy="60" r="50"/><circle class="fgc" id="dgArc" cx="60" cy="60" r="50" pathLength="1"/></svg><div class="pv"><span id="dgPct">0%</span><small>preparación</small></div></div>
+      <div class="dgnodes" id="dgNodes"></div>
+      <p id="dgSide">Cada respuesta enciende un punto.</p>
+    </div>
+  </div>
+  <p class="dgnote">Es una autoevaluación rápida, no una auditoría ni una certificación. La certificación solo la otorga un organismo certificador.</p>
 </div></section>
 
 <section id="mas"><div class="wrap">
@@ -1143,6 +1310,67 @@ body{position:relative}
     <div><b>Duración del piloto</b><span>15 días que no cuentan para el pago.</span></div>
   </div>
   <p class="midcta"><a class="btn pri" href="#demo">Pide tu piloto de 15 días <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3l5 5-5 5"/></svg></a></p>
+</div></section>
+
+<section class="dk calc" id="calculadora"><div class="glow" aria-hidden="true"></div><div class="wrap">
+  <div class="sechead">
+    <p class="eyebrow">Calculadora</p>
+    <h2>¿Cuánto se le va a tu taller cada año?</h2>
+    <p class="lead">Escribe tus números y ve cuánto podrías recuperar con buen control. Es una cuenta con lo que tú escribes, no una promesa.</p>
+  </div>
+  <div class="cl">
+    <aside class="cout" aria-label="Resultado de la calculadora">
+      <p class="k1">Con tus números podrías recuperar</p>
+      <output class="ctot" id="kTot" for="kRec">$0</output>
+      <p class="k2" id="kLost"></p>
+      <div class="cbars" id="kBars"></div>
+      <div class="cplan">
+        <label for="kU">¿Cuántas máquinas o estaciones tienes?</label>
+        <input id="kU" type="number" inputmode="numeric" min="1" step="1" value="8">
+        <p class="cpl" id="kPlan"></p>
+        <div class="crt" id="kRt"><span class="x num" id="kX"></span><span id="kXt"></span></div>
+      </div>
+      <a class="btn pri full" href="#demo" id="kDemo">Quiero verlo con mi taller</a>
+      <p class="cnote">Las cantidades que ves al abrir son un ejemplo: cámbialas por las tuyas. Pon cada pérdida en un solo lugar, para no contarla dos veces. No se guarda ni se manda a nadie.</p>
+      <p class="sr" id="kLive" aria-live="polite"></p>
+    </aside>
+    <div class="cin">
+      <fieldset class="cf"><legend><span>Herramienta</span><span class="adtag2">Módulo adicional</span><span class="stot" data-s="0"></span></legend>
+        <label for="kTool">Compra al mes <span class="cu">MXN</span></label><input id="kTool" type="number" inputmode="decimal" min="0" value="100000" data-d="100000" data-u="5000">
+        <label for="kToolp">Se pierde, se compra doble o se tira antes de tiempo <output for="kToolp" id="kToolpO"></output></label><input id="kToolp" type="range" min="0" max="50" value="10">
+      </fieldset>
+      <fieldset class="cf"><legend><span>Materia prima</span><span class="stot" data-s="1"></span></legend>
+        <label for="kMat">Compra al mes <span class="cu">MXN</span></label><input id="kMat" type="number" inputmode="decimal" min="0" value="200000" data-d="200000" data-u="10000">
+        <label for="kMatp">Se queda en sobrantes o se compra de más <output for="kMatp" id="kMatpO"></output></label><input id="kMatp" type="range" min="0" max="50" value="5">
+      </fieldset>
+      <fieldset class="cf"><legend><span>Máquina parada</span><span class="stot" data-s="2"></span></legend>
+        <label for="kHrs">Horas al mes esperando herramienta, material o instrucciones</label><input id="kHrs" type="number" inputmode="decimal" min="0" value="20">
+        <label for="kCost">Lo que cuesta una hora de máquina <span class="cu">MXN</span></label><input id="kCost" type="number" inputmode="decimal" min="0" value="500" data-d="500" data-u="25">
+      </fieldset>
+      <fieldset class="cf"><legend><span>Fallas sin respuesta</span><span class="adtag2">Módulo adicional</span><span class="stot" data-s="3"></span></legend>
+        <label for="kFal">Fallas al mes en que nadie sabe qué hacer</label><input id="kFal" type="number" inputmode="decimal" min="0" value="6">
+        <label for="kFalh">Horas que se pierden en cada una mientras se averigua</label><input id="kFalh" type="number" inputmode="decimal" min="0" step="any" value="1.5">
+        <p class="hint">Se cobra al costo de tu hora de máquina.</p>
+      </fieldset>
+      <fieldset class="cf"><legend><span>Retrabajo sin registrar</span><span class="stot" data-s="4"></span></legend>
+        <label for="kRet">Horas al mes corrigiendo piezas sin que nadie lo anote</label><input id="kRet" type="number" inputmode="decimal" min="0" value="15">
+        <label for="kRetc">Lo que cuesta una hora de retrabajo <span class="cu">MXN</span></label><input id="kRetc" type="number" inputmode="decimal" min="0" value="500" data-d="500" data-u="25">
+        <p class="hint">Cuenta la máquina y a la persona.</p>
+      </fieldset>
+      <fieldset class="cf"><legend><span>Calidad</span><span class="stot" data-s="5"></span></legend>
+        <label for="kScr">Piezas que se tiran al mes</label><input id="kScr" type="number" inputmode="decimal" min="0" value="20">
+        <label for="kScrc">Lo que cuesta cada una, con material y trabajo <span class="cu">MXN</span></label><input id="kScrc" type="number" inputmode="decimal" min="0" value="300" data-d="300" data-u="15">
+      </fieldset>
+      <fieldset class="cf w2"><legend><span>Reclamos de clientes</span><span class="stot" data-s="6"></span></legend>
+        <div class="two"><div><label for="kCla">Reclamos o devoluciones al mes</label><input id="kCla" type="number" inputmode="decimal" min="0" step="any" value="1"></div>
+        <div><label for="kClac">Lo que cuesta atender cada uno: reponer, flete y visitas <span class="cu">MXN</span></label><input id="kClac" type="number" inputmode="decimal" min="0" value="5000" data-d="5000" data-u="250"></div></div>
+      </fieldset>
+      <fieldset class="cf rec"><legend class="sr">Lo que se evita</legend>
+        <label for="kRec">De todo eso, ¿qué parte crees que se evita con buen control? <output for="kRec" id="kRecO"></output></label><input id="kRec" type="range" min="0" max="100" step="5" value="30">
+        <p class="hint">Tú decides este porcentaje. Si no estás seguro, empieza bajo.</p>
+      </fieldset>
+    </div>
+  </div>
 </div></section>
 
 <section id="planes"><div class="wrap">
@@ -1639,6 +1867,183 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();const f=e.targe
   f.reset();m.textContent='Listo, recibimos tu solicitud. Te escribimos pronto para agendar la demo.'}
  catch(_){m.classList.add('err');m.textContent='No se pudo enviar. Intenta de nuevo o escríbenos a contacto@zybil.app.'}
  finally{b.disabled=false;b.textContent=t}});
+
+/* ===== interactividad (dic 2026): calculadora, diagnóstico ISO, puntitos y movimiento ===== */
+{
+const _=s=>(T[lng]||{})[s]||s;
+const fill=(s,o)=>_(s).replace(/\{(\w+)\}/g,(m,k)=>k in o?o[k]:m);
+const loc=()=>lng==='pt'?'pt-BR':lng==='en'?'en-US':'es-MX';
+const money=v=>'$'+Math.round(v).toLocaleString(loc());
+const RMx=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const FINE=!!(window.matchMedia&&matchMedia('(pointer:fine)').matches);
+const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const refresh=[];
+$('lang').addEventListener('click',e=>{if(e.target.closest('button'))refresh.forEach(f=>f())});
+$('cur').addEventListener('click',e=>{if(e.target.closest('button'))refresh.forEach(f=>f())});
+
+/* calculadora: misma cuenta que la de Mario (seis conceptos al año; la parte que se evita la decide quien la usa) */
+{const C=$('calculadora');if(C){
+ const n=id=>Math.max(0,Number($(id).value)||0);
+ const NAMES=['Herramienta','Materia prima','Máquina parada','Fallas','Retrabajo','Calidad'],COL=['#a57cff','#4cc79a','#f39a6b','#f2cf5b','#6db7ff','#f58fc0'];
+ const touched=new Set();let shown=0,anim=0,lt=0,lastCur=null;
+ const num=s=>Number(String(s).replace(/[^\d.]/g,''))||0;
+ const calc=()=>{const r=n('kRec')/100;
+  const sub=[n('kTool')*n('kToolp')/100*12,n('kMat')*n('kMatp')/100*12,n('kHrs')*n('kCost')*12,n('kFal')*n('kFalh')*n('kCost')*12,n('kRet')*n('kRetc')*12,n('kScr')*n('kScrc')*12,n('kCla')*n('kClac')*12];
+  const rows=[sub[0],sub[1],sub[2],sub[3],sub[4],sub[5]+sub[6]],all=rows.reduce((a,b)=>a+b,0);return{r,sub,rows,all,rec:all*r}};
+ const totHTML=v=>`${money(v)}<small>${cur} ${_('al año')}</small>`;
+ const setTot=to=>{cancelAnimationFrame(anim);const el=$('kTot');if(RMx||!document.documentElement.classList.contains('js-anim')){shown=to;el.innerHTML=totHTML(to);return}
+  const from=shown,t0=performance.now(),D=600;const st=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);shown=from+(to-from)*e;el.innerHTML=totHTML(shown);if(k<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)};
+ const draw=()=>{
+  if(lastCur!==cur){lastCur=cur;C.querySelectorAll('.cu').forEach(x=>x.textContent=cur);C.querySelectorAll('input[data-d]').forEach(i=>{if(!touched.has(i.id))i.value=cur==='USD'?i.dataset.u:i.dataset.d})}
+  const {r,sub,rows,all,rec}=calc();
+  for(const id of['kToolp','kMatp','kRec']){const i=$(id);$(id+'O').textContent=i.value+'%';i.style.setProperty('--p',(i.value-i.min)/(i.max-i.min)*100+'%')}
+  C.querySelectorAll('.stot').forEach(s=>s.textContent=money(sub[+s.dataset.s])+' '+_('al año'));
+  setTot(rec);
+  $('kLost').textContent=fill('de {x} que hoy se van al año',{x:money(all)});
+  const top=Math.max(1,...rows.map(v=>v*r));
+  $('kBars').innerHTML=rows.map((v,i)=>`<div class="cb"><span>${_(NAMES[i])}</span><span><i style="width:${(v*r/top*100).toFixed(2)}%;background:${COL[i]};color:${COL[i]}"></i></span><b>${money(v*r)}</b></div>`).join('');
+  const u=n('kU'),k=u<=10?0:u<=20?1:u<=50?2:3,P=PL[k],rt=$('kRt');
+  if(P&&P[3]){const yr=num(P[3][cur])*12,x=yr?rec/yr:0;
+   $('kPlan').innerHTML=fill('Te toca el plan {p}: {x} {c} al año, con IVA.',{p:`<b>${escH(_(P[1]))}</b>`,x:money(yr),c:cur});
+   rt.hidden=false;rt.classList.toggle('low',x<1);
+   $('kX').textContent=x.toLocaleString(loc(),{maximumFractionDigits:1,minimumFractionDigits:x<10?1:0})+'×';
+   $('kXt').textContent=x>=1?_('lo que recuperas contra lo que cuesta el plan en un año. Herramientas y Mantenimiento se cotizan aparte.'):_('Con estos números, el plan cuesta más de lo que recuperas. Revisa tus números o pide una demo para verlo con tu taller.')}
+  else{$('kPlan').textContent=_('Con más de 50 máquinas o estaciones, el plan es a la medida y se cotiza.');rt.hidden=true}
+  clearTimeout(lt);lt=setTimeout(()=>{$('kLive').textContent=fill('Podrías recuperar {x} al año.',{x:money(rec)})},900)};
+ C.addEventListener('input',e=>{if(e.target.id)touched.add(e.target.id);draw()});
+ $('kDemo').addEventListener('click',()=>{const f=$('form');if(!f)return;const {all,rec}=calc(),x=f.querySelector('[name=x]'),m=f.querySelector('[name=m]'),u=n('kU');
+  if(x&&!x.value.trim())x.value=fill('Usé la calculadora: con mis números se me van {a} al año y podría recuperar {b}. Quiero verlo con mi taller.',{a:money(all)+' '+cur,b:money(rec)+' '+cur});
+  if(m)m.selectedIndex=u<=10?0:u<=20?1:u<=50?2:3});
+ refresh.push(draw);draw();
+}}
+
+/* diagnóstico ISO 9001: autoevaluación de diez preguntas; no certifica nada */
+{const DC=$('dgC');if(DC){
+ const Q=[
+  ['8.5.2','¿Puedes decir de qué lote o colada salió cada pieza que entregaste?','La norma pide identificar cada producto y poder seguirlo cuando el cliente lo requiere.','Trazabilidad por lote','Zybil liga cada pieza a su lote o colada, de la recepción a la entrega.'],
+  ['7.1.5','¿Tus instrumentos de medición tienen su calibración vigente y sabes con cuál se midió cada pieza?','Un calibrador vencido pone en duda todo lo que midió.','Instrumentos calibrados','Zybil guarda con qué instrumento se midió cada pieza y avisa antes de que venza su calibración.'],
+  ['8.6','¿Las inspecciones se anotan contra la tolerancia del plano, con quién y cuándo?','Liberar una pieza pide evidencia de que cumplió.','Inspecciones registradas','En Zybil cada inspección se mide contra la tolerancia y queda quién la hizo y cuándo.'],
+  ['8.7','¿Las piezas rechazadas quedan anotadas con su motivo y lo que se hizo con ellas?','Lo que no cumple se identifica y se decide qué pasa con ello.','Piezas no conformes','Zybil registra scrap y retrabajo con su motivo, origen y responsable.'],
+  ['10.2','¿Cada queja de cliente tiene su causa, su acción correctiva y quién comprobó que funcionó?','El auditor pide ver la queja cerrada, no solo atendida.','Quejas y acciones correctivas','En Zybil la queja guarda su causa y lo que se hizo, y otra persona la cierra cuando comprueba que funcionó.'],
+  ['8.4','¿Evalúas a tus proveedores con datos, como entregas a tiempo y material rechazado?','La norma pide elegir y revisar proveedores con criterios.','Evaluación de proveedores','Zybil evalúa a cada proveedor con sus entregas y rechazos reales.'],
+  ['7.2','¿Tienes registro de la capacitación de cada persona para lo que hace?','Hay que demostrar que cada quien sabe hacer su trabajo.','Capacitación por persona','Zybil lleva la capacitación de cada persona en el mismo sistema.'],
+  ['7.5.3','¿El operador trabaja siempre con la última versión del plano o la instrucción?','Un plano viejo en piso es una no conformidad segura.','Planos e instrucciones al día','En Zybil el operador ve el archivo de su área y cada cambio queda registrado.'],
+  ['9.1','¿Mides entregas a tiempo, scrap o eficiencia y lo revisas con la dirección?','La revisión por la dirección necesita datos, no opiniones.','Indicadores medidos','Zybil arma tableros por rol con entregas a tiempo, scrap y OEE, listos para la revisión.'],
+  ['7.5','¿Puedes juntar estos registros para una auditoría sin armar carpetas a mano?','Si los registros están regados, la auditoría se vuelve semanas de papeleo.','Registros listos para auditoría','Con Zybil los registros salen de lo que ya capturas al producir.']
+ ];
+ const A=new Array(Q.length).fill(null);let i=0,done=false;
+ const nodes=$('dgNodes');nodes.innerHTML=Q.map(()=>'<i></i>').join('');
+ const cls=v=>v===1?'y':v===.5?'p':v===0?'n':'';
+ const score=()=>A.reduce((a,v)=>a+(v||0),0)/Q.length;
+ const side=()=>{const s=score();$('dgArc').style.strokeDashoffset=1-s;$('dgPct').textContent=Math.round(s*100)+'%';[...nodes.children].forEach((x,k)=>x.className=cls(A[k]));
+  const c=A.filter(v=>v!==null).length;$('dgSide').textContent=done?_('Tu porcentaje de preparación.'):c?fill('{c} de {t} respondidas.',{c,t:Q.length}):_('Cada respuesta enciende un punto.')};
+ const seg=()=>`<div class="dgseg" aria-hidden="true">${Q.map((_q,k)=>`<i class="${k===i&&!done?'cur':cls(A[k])}"></i>`).join('')}</div>`;
+ const ask=(dir='r',focus=false)=>{done=false;const q=Q[i],v=A[i];
+  DC.innerHTML=`<div class="dgq in-${dir}"><div class="dgtop"><span>${fill('Pregunta {n} de {t}',{n:i+1,t:Q.length})}</span><span>${_('Dos minutos')}</span></div>${seg()}<span class="dgcl">ISO 9001 · ${q[0]}</span><h3 tabindex="-1">${_(q[1])}</h3><p class="why">${_(q[2])}</p>
+   <div class="dgans" role="group" aria-label="${_('Tu respuesta')}">${[[1,'Sí'],[.5,'En parte'],[0,'No']].map(([val,t])=>`<button type="button" data-v="${val}" aria-pressed="${v===val}"><i aria-hidden="true"></i>${_(t)}</button>`).join('')}</div>
+   <div class="dgnav">${i?`<button type="button" data-a="back">${_('Atrás')}</button>`:'<span></span>'}${A.every(x=>x!==null)?`<button type="button" data-a="res">${_('Ver mi resultado')}</button>`:''}</div></div>`;
+  side();if(focus){const h=DC.querySelector('h3');h&&h.focus({preventScroll:true})}};
+ const level=p=>p>=80?'Tu taller ya tiene casi todos los registros.':p>=50?'Tienes una buena base, pero faltan registros.':'Hay que empezar por los registros básicos.';
+ const result=(focus=false)=>{done=true;const p=Math.round(score()*100),y=A.filter(v=>v===1).length,pa=A.filter(v=>v===.5).length,no=A.filter(v=>v===0).length;
+  const gaps=Q.map((q,k)=>[q,A[k],k]).filter(([,v])=>v!==1).sort((a,b)=>a[1]-b[1]);
+  DC.innerHTML=`<div class="dgres dgq in-r"><span class="dgcl">${_('Tu resultado')} · ${p}%</span><h3 class="lvl" tabindex="-1">${_(level(p))}</h3>
+   <p class="sum">${fill('Contestaste sí en {y} de {t}, en parte en {p} y no en {n}.',{y,t:Q.length,p:pa,n:no})}</p>
+   ${gaps.length?`<h4>${_('Lo que te falta, empezando por lo más urgente')}</h4><ul class="gaps">${gaps.map(([q,v],k)=>`<li class="${v===.5?'p':''}" style="--k:${k}"><span class="cl">${q[0]}</span><b>${_(q[3])}${v===.5?' · '+_('en parte'):''}</b><span>${_(q[4])}</span></li>`).join('')}</ul>`:`<p class="dgok">${_('No te falta ningún registro de esta lista. Zybil te ayuda a mantenerlos al día sin carpetas.')}</p>`}
+   <div class="dgact"><a class="btn pri" href="#demo" id="dgDemo">${_('Ver cómo lo hace Zybil')}</a><button type="button" class="btn gh" data-a="print">${_('Guardar o imprimir')}</button><button type="button" class="btn gh" data-a="again">${_('Volver a empezar')}</button></div>
+   <form class="dgmail" id="dgMail" novalidate><span class="pend">${_('Vista previa · todavía no se envía')}</span><h4>${_('Recibe tu resultado por correo')}</h4>
+    <div class="row2"><label>${_('Nombre')}<input name="n" autocomplete="name"></label><label>${_('Correo')}<input name="c" type="email" autocomplete="email" required></label><button class="btn pri" type="submit">${_('Enviarme el resultado')}</button></div><p class="msg2" role="status"></p></form></div>`;
+  side();if(focus){const h=DC.querySelector('h3');h&&h.focus({preventScroll:true})}
+  $('dgDemo').addEventListener('click',()=>{const f=$('form');const x=f&&f.querySelector('[name=x]');if(x&&!x.value.trim())x.value=fill('Hice el diagnóstico ISO 9001 y salí con {p}%. Me faltan: {g}.',{p,g:gaps.map(([q])=>_(q[3]).toLowerCase()).join(', ')||'—'})});
+  $('dgMail').addEventListener('submit',e=>{e.preventDefault();e.target.querySelector('.msg2').textContent=_('Esto es la vista previa: no se manda nada. Falta decidir cómo se envía el resultado.')})};
+ DC.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!DC.contains(b))return;const kb=e.detail===0;
+  if(b.dataset.v!==undefined){A[i]=+b.dataset.v;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));side();
+   setTimeout(()=>{if(i<Q.length-1){i++;ask('r',kb)}else result(kb)},RMx?0:260);return}
+  const a=b.dataset.a;if(a==='back'&&i>0){i--;ask('l',kb)}else if(a==='res')result(kb);else if(a==='again'){A.fill(null);i=0;ask('l',true)}
+  else if(a==='print'){const h=document.documentElement;h.classList.add('pdg');const off=()=>{h.classList.remove('pdg');removeEventListener('afterprint',off)};addEventListener('afterprint',off);print();setTimeout(off,1500)}});
+ refresh.push(()=>done?result():ask('r'));ask('r');
+}}
+
+/* fondo de puntitos del héroe: se iluminan y se apartan al paso del cursor, con pulsos que salen solos */
+{const H=$('inicio');if(H){
+ const cv=document.createElement('canvas');cv.id='hdots';cv.setAttribute('aria-hidden','true');H.prepend(cv);const g=cv.getContext('2d');
+ const mk=[...H.querySelectorAll('.fan .mk,.fan .shard')],dep=[14,22,30,-10];const par=mk.map(()=>[0,0]);
+ let W=0,Hh=0,D=[],mx=0,my=0,act=false,vis=true,raf=0,P=[],lastP=0,nx=0,ny=0;
+ const size=()=>{const r=H.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);W=r.width;Hh=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr);g.setTransform(dpr,0,0,dpr,0,0);
+  const s=W<700?30:26;D=[];for(let y=s/2;y<Hh;y+=s)for(let x=s/2;x<W;x+=s)D.push({x,y,ox:0,oy:0,e:0});frame(performance.now(),true)};
+ const frame=(t,once)=>{raf=0;g.clearRect(0,0,W,Hh);const R=150,R2=R*R,ts=t/1000;
+  if(!RMx&&t-lastP>2600){lastP=t;P.push({x:W*(.15+Math.random()*.7),y:Hh*(.1+Math.random()*.8),r:0,a:.75})}
+  P.forEach(p=>{p.r+=3.2;p.a*=.985});P=P.filter(p=>p.r<300&&p.a>.04);
+  g.fillStyle='rgba(255,255,255,.12)';g.beginPath();const lit=[];
+  for(const d of D){let tx=0,ty=0,gl=0;
+   if(act){const dx=d.x-mx,dy=d.y-my,q=dx*dx+dy*dy;if(q<R2){const ds=Math.sqrt(q)||1,f=1-ds/R;gl=f;const pu=f*f*14;tx=dx/ds*pu;ty=dy/ds*pu}}
+   if(!RMx){const w=Math.sin((d.x*.6+d.y)*.011-ts*1.1);if(w>.95)gl=Math.max(gl,(w-.95)*6);for(const p of P){const ring=Math.abs(Math.hypot(d.x-p.x,d.y-p.y)-p.r);if(ring<16)gl=Math.max(gl,(1-ring/16)*p.a)}}
+   d.e=Math.max(gl,d.e*.92);d.ox+=(tx-d.ox)*.16;d.oy+=(ty-d.oy)*.16;
+   if(d.e>.03)lit.push(d);else{g.moveTo(d.x+d.ox+1.1,d.y+d.oy);g.arc(d.x+d.ox,d.y+d.oy,1.1,0,6.2832)}}
+  g.fill();
+  if(act){const near=lit.filter(d=>d.e>.55).sort((a,b)=>b.e-a.e).slice(0,7);g.lineWidth=1;for(const d of near){g.strokeStyle=`rgba(201,180,255,${(d.e-.5)*.7})`;g.beginPath();g.moveTo(mx,my);g.lineTo(d.x+d.ox,d.y+d.oy);g.stroke()}}
+  for(const d of lit){const e=Math.min(1,d.e);g.fillStyle=`rgba(${255-90*e|0},${255-115*e|0},255,${.14+e*.8})`;g.beginPath();g.arc(d.x+d.ox,d.y+d.oy,1.1+e*2,0,6.2832);g.fill()}
+  /* el abanico de tableros se mueve un poco con el cursor, como si tuviera profundidad */
+  if(!RMx&&FINE){const kx=act?nx:0,ky=act?ny:0;mk.forEach((m,k)=>{const p=par[k];p[0]+=(kx*dep[k]-p[0])*.08;p[1]+=(ky*dep[k]-p[1])*.08;m.style.translate=`${p[0].toFixed(1)}px ${p[1].toFixed(1)}px`})}
+  if(!once&&!RMx&&vis&&!document.hidden)raf=requestAnimationFrame(frame)};
+ const go=()=>{if(!raf&&!RMx&&vis)raf=requestAnimationFrame(frame)};
+ H.addEventListener('pointermove',e=>{const r=H.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;nx=mx/r.width-.5;ny=my/r.height-.5;act=true;go()},{passive:true});
+ H.addEventListener('pointerleave',()=>{act=false});
+ if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;go()}).observe(H);
+ document.addEventListener('visibilitychange',go);
+ let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size,150)});
+ if('ResizeObserver' in window)new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(size,150)}).observe(H);
+ size();go();
+}}
+
+/* puntitos en las secciones claras: rejilla quieta que se enciende cerca del cursor */
+if(!RMx){
+ const cv=document.createElement('canvas');cv.id='pdots';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);const g=cv.getContext('2d');
+ const S=26;let W=0,Hh=0,cols=0,rows=0,E=new Float32Array(0),mx=-1e4,my=-1e4,raf=0,base=[120,72,232],ba=.16;
+ const tone=()=>{const c=getComputedStyle(document.body).backgroundColor.match(/\d+/g)||[255,255,255],l=(+c[0]*299+ +c[1]*587+ +c[2]*114)/1000;const dark=l<100;base=dark?[180,155,255]:[120,72,232];ba=dark?.12:.17};
+ const size=()=>{const dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;Hh=innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr);g.setTransform(dpr,0,0,dpr,0,0);cols=Math.ceil(W/S);rows=Math.ceil(Hh/S);E=new Float32Array(cols*rows);tone();draw()};
+ const draw=()=>{raf=0;g.clearRect(0,0,W,Hh);const [r0,g0,b0]=base,R=130;let alive=false;
+  g.fillStyle=`rgba(${r0},${g0},${b0},${ba})`;g.beginPath();const lit=[];
+  for(let j=0;j<rows;j++)for(let k=0;k<cols;k++){const x=k*S+S/2,y=j*S+S/2,id=j*cols+k,ds=Math.hypot(x-mx,y-my),f=ds<R?1-ds/R:0;const e=E[id]=Math.max(f,E[id]*.9);
+   if(e>.03){lit.push([x,y,e]);alive=true}else{g.moveTo(x+1.2,y);g.arc(x,y,1.2,0,6.2832)}}
+  g.fill();for(const [x,y,e] of lit){g.fillStyle=`rgba(${r0},${g0},${b0},${ba+e*.6})`;g.beginPath();g.arc(x,y,1.2+e*1.8,0,6.2832);g.fill()}
+  if(alive)raf=requestAnimationFrame(draw)};
+ if(FINE)addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;if(!raf)raf=requestAnimationFrame(draw)},{passive:true});
+ document.documentElement.addEventListener('pointerleave',()=>{mx=my=-1e4;if(!raf)raf=requestAnimationFrame(draw)});
+ let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size,150)});
+ if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',size);
+ size();
+}
+
+/* con mouse: tarjetas que se inclinan, botones que se acercan y un cursor con el punto de la Z */
+if(FINE&&!RMx){
+ const TL='.prob,.giro,.fn,.plan,.stp,.gc,.ad';let on=null;
+ const off=el=>{el.classList.remove('tilting');['--rx','--ry'].forEach(p=>el.style.removeProperty(p))};
+ document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest&&e.target.closest(TL);
+  if(el!==on){if(on)off(on);on=el;if(el)el.classList.add('tl','tilting')}
+  if(!el)return;const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height,amp=Math.min(7,2600/Math.max(r.width,1));
+  el.style.setProperty('--ry',((px-.5)*amp).toFixed(2)+'deg');el.style.setProperty('--rx',((.5-py)*amp*.8).toFixed(2)+'deg');
+  el.style.setProperty('--gx',(px*100).toFixed(1)+'%');el.style.setProperty('--gy',(py*100).toFixed(1)+'%')},{passive:true});
+ document.addEventListener('pointerleave',()=>{if(on){off(on);on=null}});
+ /* botones principales: se acercan un poco al cursor */
+ document.querySelectorAll('.hero .btn.pri,nav .btn.pri,#kDemo,.fcta,.buy .btn.pri').forEach(b=>{b.classList.add('mag');
+  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);b.style.translate=`${Math.max(-8,Math.min(8,dx*.18)).toFixed(1)}px ${Math.max(-6,Math.min(6,dy*.3)).toFixed(1)}px`});
+  b.addEventListener('pointerleave',()=>{b.style.translate=''})});
+ /* cursor */
+ const c=document.createElement('div');c.className='zcur';c.setAttribute('aria-hidden','true');document.body.append(c);
+ let x=-100,y=-100,tx=x,ty=y,raf=0;
+ const f=()=>{x+=(tx-x)*.24;y+=(ty-y)*.24;c.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;raf=Math.abs(tx-x)+Math.abs(ty-y)>.4?requestAnimationFrame(f):0};
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=e.clientX;ty=e.clientY;const t=e.target.closest?e.target:document.body;
+  const typing=t.closest('input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,select');c.classList.toggle('on',!typing);
+  c.classList.toggle('big',!typing&&!!t.closest('a,button,summary,label,[role=tab],input[type=range]'));if(!raf)raf=requestAnimationFrame(f)},{passive:true});
+ document.documentElement.addEventListener('pointerleave',()=>c.classList.remove('on'));
+ addEventListener('pointerdown',()=>c.classList.add('dn'));addEventListener('pointerup',()=>c.classList.remove('dn'));
+}
+
+/* el brillo de las secciones oscuras se desliza un poco al bajar */
+if(!RMx){const gl=[...document.querySelectorAll('.dk .glow,.orc .glow')];let tk=0;
+ const mv=()=>{tk=0;const vh=innerHeight;for(const e of gl){const r=e.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const p=(r.top+r.height/2-vh/2)/vh;e.style.translate=`0 ${(p*-90).toFixed(1)}px`}};
+ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(mv)},{passive:true});mv()}
+}
 }
 </script>
 
