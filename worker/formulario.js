@@ -1,4 +1,4 @@
-// Worker «zybil-formulario»: recibe la solicitud de demo de zybil.mx y la manda por correo.
+// Worker «zybil-formulario»: recibe la solicitud de demo y el resultado del diagnóstico ISO de zybil.mx, y los manda por correo.
 // Se publica a mano en Cloudflare (Workers & Pages → zybil-formulario) en la ruta zybil.mx/api/demo.
 // Binding de correo: CORREO (Send email), destino verificado en Email Routing.
 import { EmailMessage } from 'cloudflare:email';
@@ -36,7 +36,19 @@ export default {
     if (!n || !e || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c)) return responde(422, origen);
     const x = String(d.x ?? '').trim().slice(0, 2000);
 
-    const cuerpo = [
+    const iso = linea(d.o) === 'Diagnóstico ISO';
+    const cuerpo = iso ? [
+      'Alguien pidió el resultado de su diagnóstico ISO 9001 en zybil.mx',
+      '',
+      `Nombre: ${n}`,
+      `Empresa: ${e}`,
+      `Correo: ${c}`,
+      '',
+      'Sus respuestas:',
+      x || '—',
+      '',
+      'Contesta este correo para mandarle su resultado.',
+    ].join('\r\n') : [
       'Nueva solicitud de demo desde zybil.mx',
       '',
       `Nombre: ${n}`,
@@ -57,7 +69,7 @@ export default {
       `From: Zybil <${DESDE}>`,
       `To: ${DESTINO}`,
       `Reply-To: ${c}`,
-      `Subject: =?UTF-8?B?${b64(`Demo: ${e} (${n})`)}?=`,
+      `Subject: =?UTF-8?B?${b64(`${iso ? 'Diagnóstico ISO' : 'Demo'}: ${e} (${n})`)}?=`,
       `Message-ID: <${crypto.randomUUID()}@zybil.mx>`,
       `Date: ${new Date().toUTCString()}`,
       'MIME-Version: 1.0',
