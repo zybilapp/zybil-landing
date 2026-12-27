@@ -37,6 +37,7 @@ export default {
     const x = String(d.x ?? '').trim().slice(0, 2000);
 
     const iso = linea(d.o) === 'Diagnóstico ISO';
+    const tipo = { 'Piloto': 'Piloto', 'Cotización': 'Cotización' }[linea(d.o)] || 'Demo';
     const cuerpo = iso ? [
       'Alguien pidió el resultado de su diagnóstico ISO 9001 en zybil.mx',
       '',
@@ -49,7 +50,7 @@ export default {
       '',
       'Contesta este correo para mandarle su resultado.',
     ].join('\r\n') : [
-      'Nueva solicitud de demo desde zybil.mx',
+      `Nueva solicitud desde zybil.mx: ${tipo}`,
       '',
       `Nombre: ${n}`,
       `Empresa: ${e}`,
@@ -69,7 +70,7 @@ export default {
       `From: Zybil <${DESDE}>`,
       `To: ${DESTINO}`,
       `Reply-To: ${c}`,
-      `Subject: =?UTF-8?B?${b64(`${iso ? 'Diagnóstico ISO' : 'Demo'}: ${e} (${n})`)}?=`,
+      `Subject: =?UTF-8?B?${b64(`${iso ? 'Diagnóstico ISO' : tipo}: ${e} (${n})`)}?=`,
       `Message-ID: <${crypto.randomUUID()}@zybil.mx>`,
       `Date: ${new Date().toUTCString()}`,
       'MIME-Version: 1.0',
