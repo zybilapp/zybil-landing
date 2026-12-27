@@ -898,6 +898,55 @@ body{position:relative}
 .js-anim .sechead.rv h2{clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.65,0,.35,1) .15s}
 .js-anim .sechead.rv.in h2{clip-path:inset(0 -4% -12% 0)}
 @media(prefers-reduced-motion:reduce){#hdots,#pdots{display:none}}
+
+/* planta en vivo */
+.vivo .pv-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin-bottom:18px;padding:14px 18px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.04)}
+.pv-live{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--mono);color:#cbc6dc}
+.pv-live i{width:9px;height:9px;border-radius:50%;background:#4cc79a;box-shadow:0 0 0 0 rgba(76,199,154,.6);animation:pvlive 2s infinite}
+.vivo.off .pv-live i{animation:none;background:#8f88aa}
+@keyframes pvlive{70%{box-shadow:0 0 0 8px rgba(76,199,154,0)}}
+.pv-kp{display:grid;font-size:12.5px;color:#a29cb8}
+.pv-kp b{font:500 22px/1.1 var(--mono);letter-spacing:-.03em;color:#fff}
+.pv-kp.w b{color:#ffab70}
+.pv-btn{margin-left:auto;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font:500 14px var(--sans);cursor:pointer}
+.pv-btn:hover{border-color:#fff}.pv-btn:focus-visible{outline:2px solid #b49bff;outline-offset:2px}
+.pv{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+.pv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pm{position:relative;text-align:left;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.04);padding:14px;color:#ece9f5;font:13px/1.35 var(--sans);cursor:pointer;display:grid;gap:6px;min-height:150px;align-content:start;transition:border-color .3s,background .3s,transform .2s}
+.pm:hover{transform:translateY(-2px);border-color:rgba(201,182,255,.45)}
+.pm:focus-visible{outline:2px solid #b49bff;outline-offset:2px}
+.pm[aria-pressed=true]{border-color:#b49bff;background:rgba(149,102,255,.14)}
+.pm b{font-size:14px;font-weight:600;color:#fff}
+.pm .st{display:inline-flex;align-items:center;gap:6px;font:500 11.5px var(--mono);letter-spacing:.02em;color:var(--c)}
+.pm .st i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.pm.s-run .st i{animation:pvlive 1.6s infinite;box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 60%,transparent)}
+.pm .ot{color:#b9b2d0;font-size:12px;min-height:2.7em}
+.pm .tr{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.pm .tr i{display:block;height:100%;border-radius:3px;background:var(--c);transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.pm .ft{display:flex;justify-content:space-between;font:500 11.5px var(--mono);color:#a29cb8}
+.pm.flash{animation:pvflash .9s ease}
+@keyframes pvflash{30%{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 70%,transparent),0 0 30px -4px var(--c)}}
+.s-run{--c:#b49bff}.s-set{--c:#ffe08a}.s-pau{--c:#6db7ff}.s-sin{--c:#ffab70}.s-idle{--c:#8f88aa}
+.pv-side{display:grid;gap:14px}
+.pv-side>div{border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.04);padding:16px}
+.pv-side h4{margin:0 0 10px;font-size:13px;font-weight:600;color:#fff}
+.pv-det{min-height:150px}
+.pv-det .dh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.pv-det .dh b{font-size:16px;color:#fff}
+.pv-det dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0;font-size:13px}
+.pv-det dt{color:#a29cb8}.pv-det dd{margin:0;color:#fff}
+.pv-det .hint{color:#a29cb8;font-size:13.5px}
+.pv-spark svg{width:100%;height:70px;display:block}
+.pv-spark .ln{fill:none;stroke:#b49bff;stroke-width:2;vector-effect:non-scaling-stroke}
+.pv-spark .ar{fill:rgba(149,102,255,.18)}
+.pv-feed ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:220px;overflow:hidden}
+.pv-feed li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:8px;font-size:13px;color:#cbc6dc;animation:dgin .5s cubic-bezier(.2,.7,.2,1) both}
+.pv-feed li span{font:500 12px var(--mono);color:#8f88aa}
+.pv-feed li b{color:var(--c,#fff);font-weight:600}
+.pv-note{margin-top:16px;color:#8f88aa;font-size:13px}
+@media(max-width:1000px){.pv{grid-template-columns:minmax(0,1fr)}.pv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.vivo .pv-top{gap:10px 18px}.pv-btn{margin-left:0}.pm{min-height:0;padding:12px}.pv-kp b{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.pm.flash,.pv-feed li,.pv-live i{animation:none}}
 </style>
 </head>
 <body>
@@ -1069,6 +1118,31 @@ body{position:relative}
     <p class="lead">Zybil no es para un solo giro. Nació en producción real, pero su lógica es universal: cualquier empresa que transforma materia prima siguiendo una secuencia de operaciones puede definir su ruta y seguirla. Cambia la operación, no el sistema.</p>
   </div>
   <div class="giros" id="girosList"><!--pre--><article class="giro"><span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><img src="giro-1.svg" width="605" height="400" alt="Ilustración de un taller de maquinado con un centro CNC y piezas en proceso." loading="lazy"><h3>Maquinado CNC y convencional</h3><p>Torno, fresa, rectificado y CNC. Define la ruta por áreas, la máquina y el tiempo por pieza, y sigue cada partida entre centros de trabajo.</p><div class="ruta"><b>Ruta típica:</b> Corte → Torneado → Fresado → Rectificado → Inspección</div></article><article class="giro"><span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5"/></svg></span><img src="giro-2.svg" width="605" height="400" alt="Ilustración de corte, soldadura y esmerilado en un taller metálico." loading="lazy"><h3>Soldadura y fabricación metálica</h3><p>Estructuras, tanques, gabinetes y piezas soldadas. Controla habilitado, armado, soldadura e inspección de cordones con tiempos y responsables por estación.</p><div class="ruta"><b>Ruta típica:</b> Habilitado → Armado → Soldadura → Esmerilado → Pintura</div></article><article class="giro"><span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><img src="giro-3.svg" width="605" height="400" alt="Ilustración de mesas de ensamble con piezas y cajas de empaque." loading="lazy"><h3>Ensamblaje y subensamblaje</h3><p>Líneas y mesas de ensamble, integración de componentes y pruebas finales. Cada partida avanza por estaciones, con inspección de calidad antes de entregar.</p><div class="ruta"><b>Ruta típica:</b> Subensamble → Ensamble → Prueba → Empaque</div></article><!--/pre--></div>
+</div></section>
+
+<section class="dk vivo" id="planta"><div class="glow" aria-hidden="true"></div><div class="wrap">
+  <div class="sechead">
+    <p class="eyebrow">Planta en vivo</p>
+    <h2>Así se ve tu piso en Zybil, minuto a minuto.</h2>
+    <p class="lead">Cada máquina dice qué está haciendo, en qué orden va y por qué se detuvo. Toca una para ver su detalle.</p>
+  </div>
+  <div class="pv-top">
+    <span class="pv-live"><i aria-hidden="true"></i>Turno 1 · <span id="pvClock">10:42</span></span>
+    <span class="pv-kp"><b id="pvOee">64%</b>OEE de hoy</span>
+    <span class="pv-kp"><b id="pvPz">1,186</b>piezas buenas</span>
+    <span class="pv-kp"><b id="pvOn">5 de 8</b>trabajando</span>
+    <span class="pv-kp w"><b id="pvSin">1</b>sin motivo</span>
+    <button type="button" class="pv-btn" id="pvPlay" aria-pressed="false">Pausar</button>
+  </div>
+  <div class="pv">
+    <div class="pv-grid" id="pvGrid" role="list" aria-label="Unidades operativas"></div>
+    <aside class="pv-side">
+      <div class="pv-det" id="pvDet" aria-live="polite"></div>
+      <div class="pv-spark"><h4>OEE de la planta, últimos minutos</h4><svg id="pvSpark" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><path class="ar"/><path class="ln"/></svg></div>
+      <div class="pv-feed"><h4>Lo que acaba de pasar</h4><ol id="pvFeed"></ol></div>
+    </aside>
+  </div>
+  <p class="pv-note">Simulación con datos ficticios. En Zybil cada cambio lo registra el operador desde el celular.</p>
 </div></section>
 
 <section id="como"><div class="wrap">
@@ -2043,6 +2117,63 @@ if(FINE&&!RMx){
 if(!RMx){const gl=[...document.querySelectorAll('.dk .glow,.orc .glow')];let tk=0;
  const mv=()=>{tk=0;const vh=innerHeight;for(const e of gl){const r=e.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const p=(r.top+r.height/2-vh/2)/vh;e.style.translate=`0 ${(p*-90).toFixed(1)}px`}};
  addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(mv)},{passive:true});mv()}
+
+/* planta en vivo: simulación con datos ficticios; corre solo a la vista y se puede pausar */
+{const V=$('planta');if(V){
+ const ST={run:'Trabajando',set:'Preparación',pau:'Pausa',sin:'Sin motivo',idle:'Sin trabajo'};
+ const OT=[['1847-03','Tanque de 200 L',24],['1851-01','Soporte de motor',120],['1839-02','Gabinete eléctrico',30],['1852-02','Flecha de transmisión',80],['1855-01','Barandal de escalera',16],['1858-04','Brida de 6 pulgadas',60],['1860-01','Placa base',200],['1849-02','Eje roscado',140],['1861-03','Bastidor soldado',12]];
+ const PASO={'Corte con plasma':'Corte','Torno CNC 1':'Torneado','Torno CNC 2':'Torneado','Fresadora':'Fresado','Dobladora':'Doblez','Soldadora 1':'Soldadura','Soldadora 2':'Soldadura','Cabina de pintura':'Pintura'};
+ const OP=['Luis M.','Ana R.','Jorge P.','Carmen L.','Raúl T.','Diana S.','Hugo V.','Paty G.'];
+ const MOT=['Cambio de herramienta','Falta de material','Ajuste','Comida','Espera de inspección'];
+ const rnd=a=>a[Math.floor(Math.random()*a.length)];
+ let oi=0;const nextOT=()=>OT[oi++%OT.length];
+ const M=Object.keys(PASO).map((n,i)=>{const o=nextOT();return{n,op:OP[i],o,done:Math.floor(o[2]*(.2+Math.random()*.55)),s:'run',why:'',t:3+Math.floor(Math.random()*40),std:1.5+Math.random()*3,var:Math.random()*.2-.05}});
+ M[2].s='set';M[2].done=0;M[2].t=6;M[4].s='pau';M[4].why='Falta de material';M[4].t=12;M[6].s='sin';M[6].t=25;M[7].s='idle';M[7].o=null;M[7].done=0;
+ let min=10*60+42,good=1186,scrap=14,A=.62,hist=[],sel=6,play=!RMx,vis=false,tm=0;
+ for(let k=0;k<40;k++)hist.push(.6+Math.sin(k/5)*.03+Math.random()*.02);
+ const G=$('pvGrid');
+ G.innerHTML=M.map((m,i)=>`<button type="button" class="pm" role="listitem" data-i="${i}" aria-pressed="${i===sel}"><b>${m.n}</b><span class="st"><i aria-hidden="true"></i><span></span></span><span class="ot"></span><span class="tr" aria-hidden="true"><i></i></span><span class="ft"><span></span><span></span></span></button>`).join('');
+ const tiles=[...G.children];
+ const hhmm=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+ const label=m=>m.s==='pau'?`Pausa · ${m.why}`:ST[m.s];
+ const fmtN=n=>n.toLocaleString('es-MX');
+ const paint=(i,fl)=>{const m=M[i],t=tiles[i];t.className='pm s-'+m.s+(fl&&!RMx?' flash':'');t.querySelector('.st>span').textContent=label(m);
+  t.querySelector('.ot').textContent=m.o?`${m.o[0]} · ${m.o[1]}`:'Sin orden asignada';
+  t.querySelector('.tr i').style.width=(m.o?Math.min(100,m.done/m.o[2]*100):0)+'%';
+  const f=t.querySelectorAll('.ft span');f[0].textContent=m.o?`${m.done}/${m.o[2]} pz`:'—';f[1].textContent=`${m.t} min`;
+  t.setAttribute('aria-label',`${m.n}: ${label(m)}${m.o?`, orden ${m.o[0]}, ${m.done} de ${m.o[2]} piezas`:''}`)};
+ const feed=(i,txt)=>{const ol=$('pvFeed'),li=document.createElement('li'),m=M[i];li.innerHTML=`<span>${hhmm(min)}</span><div><b class="s-${m.s}" style="color:var(--c)"></b> <em></em></div>`;
+  li.querySelector('b').textContent=m.n;li.querySelector('em').textContent=txt;li.querySelector('em').style.fontStyle='normal';ol.prepend(li);while(ol.children.length>6)ol.lastChild.remove()};
+ const det=()=>{const m=M[sel],real=m.std*(1+m.var);
+  $('pvDet').innerHTML=`<div class="dh"><b></b><span class="pm s-${m.s}" style="all:unset"><span class="st" style="display:inline-flex;align-items:center;gap:6px;font:500 12px var(--mono);color:var(--c)"><i style="width:8px;height:8px;border-radius:50%;background:var(--c)"></i>${label(m)}</span></span></div>
+   <dl><dt>Orden</dt><dd>${m.o?`${m.o[0]} · ${m.o[1]}`:'Sin orden asignada'}</dd><dt>Paso</dt><dd>${PASO[m.n]}</dd><dt>Operador</dt><dd>${m.op}</dd>
+   ${m.o?`<dt>Avance</dt><dd>${m.done} de ${m.o[2]} piezas</dd><dt>Tiempo por pieza</dt><dd>${real.toFixed(1)} min real · ${m.std.toFixed(1)} estándar</dd>`:''}
+   <dt>En este estado</dt><dd>${m.t} min</dd></dl>${m.s==='sin'?'<p class="hint" style="margin-top:10px">Zybil le pide el motivo al operador, y mientras no lo pone, el paro se ve aparte.</p>':m.s==='idle'?'<p class="hint" style="margin-top:10px">Planeación ve que esta máquina no tiene trabajo y le asigna la siguiente orden de su fila.</p>':''}`;
+  $('pvDet').querySelector('.dh b').textContent=m.n};
+ const spark=()=>{const W=300,H=70,lo=.4,hi=.85,y=v=>H-(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo)*H,pts=hist.map((v,k)=>[k/(hist.length-1)*W,y(v)]);
+  const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');const sv=$('pvSpark');sv.querySelector('.ln').setAttribute('d',d);sv.querySelector('.ar').setAttribute('d',d+`L${W} ${H}L0 ${H}Z`)};
+ const kpis=()=>{const on=M.filter(m=>m.s==='run').length,oee=hist[hist.length-1];$('pvClock').textContent=hhmm(min);$('pvOee').textContent=Math.round(oee*100)+'%';
+  $('pvPz').textContent=fmtN(good);$('pvOn').textContent=`${on} de ${M.length}`;$('pvSin').textContent=M.filter(m=>m.s==='sin').length};
+ const tick=()=>{min++;const ch=new Set();
+  M.forEach((m,i)=>{m.t++;
+   if(m.s==='run'){const p=Math.random()<.75?1+(Math.random()<.3?1:0):0;m.done=Math.min(m.o[2],m.done+p);if(p){if(Math.random()<.03){scrap++}else good+=p}
+    if(m.done>=m.o[2]){feed(i,`terminó ${m.o[0]}`);m.o=nextOT();m.done=0;m.s='set';m.t=0;m.std=1.5+Math.random()*3;ch.add(i)}}
+   else if(m.s==='set'&&m.t>=4&&Math.random()<.5){m.s='run';m.t=0;feed(i,`arrancó ${m.o[0]} con la primera pieza buena`);ch.add(i)}
+   else if(m.s==='pau'&&m.t>=3&&Math.random()<.35){m.s='run';m.t=0;feed(i,'volvió a trabajar');ch.add(i)}
+   else if(m.s==='sin'&&m.t>=3&&Math.random()<.3){m.s='pau';m.why=rnd(MOT);feed(i,`registró el motivo: ${m.why.toLowerCase()}`);ch.add(i)}
+   else if(m.s==='idle'&&m.t>=5&&Math.random()<.3){m.o=nextOT();m.done=0;m.s='set';m.t=0;feed(i,`recibió ${m.o[0]} de planeación`);ch.add(i)}});
+  if(Math.random()<.25){const i=Math.floor(Math.random()*M.length),m=M[i];if(m.s==='run'&&!ch.has(i)){if(Math.random()<.2){m.s='sin';feed(i,'se detuvo sin motivo')}else{m.s='pau';m.why=rnd(MOT);feed(i,`pausa: ${m.why.toLowerCase()}`)}m.t=0;ch.add(i)}}
+  const on=M.filter(m=>m.s==='run').length/M.length;A+=(on-A)*.25;const P=.9+Math.sin(min/7)*.03,Q=good/(good+scrap);hist.push(Math.max(.3,Math.min(.95,(A+.18)*P*Q)));hist.shift();
+  M.forEach((_m,i)=>paint(i,ch.has(i)));if(ch.has(sel)||true)det();kpis();spark()};
+ const run=()=>{clearInterval(tm);if(play&&vis&&!document.hidden)tm=setInterval(tick,1600)};
+ const pb=$('pvPlay');const setPlay=p=>{play=p;pb.textContent=p?'Pausar':'Reanudar';pb.setAttribute('aria-pressed',String(!p));V.classList.toggle('off',!p);run()};
+ pb.addEventListener('click',()=>setPlay(!play));
+ G.addEventListener('click',e=>{const b=e.target.closest('.pm');if(!b)return;sel=+b.dataset.i;tiles.forEach((t,k)=>t.setAttribute('aria-pressed',String(k===sel)));det()});
+ if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;run()},{threshold:.15}).observe(V);else vis=true;
+ document.addEventListener('visibilitychange',run);
+ M.forEach((_m,i)=>paint(i,false));det();kpis();spark();setPlay(play);
+ [['Torno CNC 1','arrancó 1851-01 con la primera pieza buena'],['Dobladora','pausa: falta de material'],['Soldadora 2','se detuvo sin motivo']].forEach(([n,t])=>{const i=M.findIndex(m=>m.n===n);feed(i,t)});
+}}
 }
 }
 </script>
