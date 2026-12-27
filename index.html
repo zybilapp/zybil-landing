@@ -761,6 +761,7 @@ body{position:relative}
 .golink svg{width:14px;height:14px;transition:transform .25s}.golink:hover svg{transform:translateX(4px)}
 
 /* calculadora */
+.dk.calc{overflow:clip}
 .calc .cl{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
 .calc .cout{grid-column:2;grid-row:1;position:sticky;top:88px;border-radius:16px;padding:28px;background:linear-gradient(160deg,rgba(149,102,255,.22),rgba(149,102,255,.06) 55%,rgba(255,255,255,.02));border:1px solid rgba(201,182,255,.28);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
 .calc .cin{grid-column:1;grid-row:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -800,7 +801,7 @@ body{position:relative}
 .calc .cplan input{max-width:140px}
 .calc .cpl{font-size:14.5px;color:#cbc6dc}.calc .cpl b{color:#fff;font-weight:600}
 .calc .crt{display:flex;align-items:baseline;gap:12px;padding:14px 16px;border-radius:12px;background:rgba(10,8,22,.45);border:1px solid rgba(255,255,255,.08)}
-.calc .crt .x{font:500 34px/1 var(--mono);letter-spacing:-.04em;color:#ffe08a}
+.calc .crt .x{flex:none;font:500 34px/1 var(--mono);letter-spacing:-.04em;color:#ffe08a}
 .calc .crt span{font-size:13.5px;color:#cbc6dc;line-height:1.35}
 .calc .crt[hidden]{display:none}
 .calc .crt.low .x{color:#ffab70}
