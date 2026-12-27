@@ -824,14 +824,15 @@ body{position:relative}
 .dgq .why{color:var(--mute);font-size:15px;margin-top:10px;max-width:56ch}
 .dgans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
 .dgans button{min-height:58px;border-radius:12px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink);font:500 17px var(--sans);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:border-color .2s,background .2s,transform .2s}
-.dgans button:hover{border-color:var(--mint);transform:translateY(-2px)}
+@media(hover:hover) and (pointer:fine){.dgans button:hover{border-color:var(--mint);transform:translateY(-2px)}}
+.dgans button{-webkit-tap-highlight-color:transparent}.dgans button:active{transform:scale(.98)}
 .dgans button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
 .dgans button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#fff}
 .dgans button i{width:12px;height:12px;border-radius:50%;border:2px solid currentColor;display:block}
 .dgans button[data-v="1"] i{background:currentColor}.dgans button[data-v="0.5"] i{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
 .dgnav{display:flex;justify-content:space-between;align-items:center;margin-top:22px;min-height:24px}
 .dgnav button{background:none;border:0;padding:6px 0;color:var(--mute);font:500 14px var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.dgnav button:hover{color:var(--ink)}
+@media(hover:hover){.dgnav button:hover{color:var(--ink)}}
 .dgq.in-r{animation:dgin .45s cubic-bezier(.2,.7,.2,1) both}.dgq.in-l{animation:dgin2 .45s cubic-bezier(.2,.7,.2,1) both}
 @keyframes dgin{from{opacity:0;transform:translateX(36px)}}@keyframes dgin2{from{opacity:0;transform:translateX(-36px)}}
 .dgside{background:var(--abyss);color:#ece9f5;border-radius:18px;padding:28px;display:grid;justify-items:center;align-content:center;gap:16px;position:relative;overflow:hidden;text-align:center}
@@ -913,7 +914,7 @@ body{position:relative}
 .pv{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
 .pv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .pm{position:relative;text-align:left;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.04);padding:14px;color:#ece9f5;font:13px/1.35 var(--sans);cursor:pointer;display:grid;gap:6px;min-height:150px;align-content:start;transition:border-color .3s,background .3s,transform .2s}
-.pm:hover{transform:translateY(-2px);border-color:rgba(201,182,255,.45)}
+@media(hover:hover) and (pointer:fine){.pm:hover{transform:translateY(-2px);border-color:rgba(201,182,255,.45)}}
 .pm:focus-visible{outline:2px solid #b49bff;outline-offset:2px}
 .pm[aria-pressed=true]{border-color:#b49bff;background:rgba(149,102,255,.14)}
 .pm b{font-size:14px;font-weight:600;color:#fff}
@@ -2013,7 +2014,7 @@ $('cur').addEventListener('click',e=>{if(e.target.closest('button'))refresh.forE
   DC.innerHTML=`<div class="dgq in-${dir}"><div class="dgtop"><span>${fill('Pregunta {n} de {t}',{n:i+1,t:Q.length})}</span><span>${_('Dos minutos')}</span></div>${seg()}<span class="dgcl">ISO 9001 · ${q[0]}</span><h3 tabindex="-1">${_(q[1])}</h3><p class="why">${_(q[2])}</p>
    <div class="dgans" role="group" aria-label="${_('Tu respuesta')}">${[[1,'Sí'],[.5,'En parte'],[0,'No']].map(([val,t])=>`<button type="button" data-v="${val}" aria-pressed="${v===val}"><i aria-hidden="true"></i>${_(t)}</button>`).join('')}</div>
    <div class="dgnav">${i?`<button type="button" data-a="back">${_('Atrás')}</button>`:'<span></span>'}${A.every(x=>x!==null)?`<button type="button" data-a="res">${_('Ver mi resultado')}</button>`:''}</div></div>`;
-  side();if(focus){const h=DC.querySelector('h3');h&&h.focus({preventScroll:true})}};
+  side();if(focus){const h=DC.querySelector('h3');h&&h.focus({preventScroll:true})}else if(DC.contains(document.activeElement))document.activeElement.blur()};
  const level=p=>p>=80?'Tu taller ya tiene casi todos los registros.':p>=50?'Tienes una buena base, pero faltan registros.':'Hay que empezar por los registros básicos.';
  const result=(focus=false)=>{done=true;const p=Math.round(score()*100),y=A.filter(v=>v===1).length,pa=A.filter(v=>v===.5).length,no=A.filter(v=>v===0).length;
   const gaps=Q.map((q,k)=>[q,A[k],k]).filter(([,v])=>v!==1).sort((a,b)=>a[1]-b[1]);
@@ -2039,7 +2040,7 @@ $('cur').addEventListener('click',e=>{if(e.target.closest('button'))refresh.forE
    catch(_e){m.classList.add('err');m.textContent=_('No se pudo enviar. Intenta de nuevo o escríbenos a contacto@zybil.app.')}
    finally{b.disabled=false;b.textContent=t}})};
  DC.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!DC.contains(b))return;const kb=e.detail===0;
-  if(b.dataset.v!==undefined){A[i]=+b.dataset.v;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));side();
+  if(b.dataset.v!==undefined){if(!kb)b.blur();A[i]=+b.dataset.v;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));side();
    setTimeout(()=>{if(i<Q.length-1){i++;ask('r',kb)}else result(kb)},RMx?0:260);return}
   const a=b.dataset.a;if(a==='back'&&i>0){i--;ask('l',kb)}else if(a==='res')result(kb);else if(a==='again'){A.fill(null);i=0;ask('l',true)}
   else if(a==='print'){const h=document.documentElement;h.classList.add('pdg');const off=()=>{h.classList.remove('pdg');removeEventListener('afterprint',off)};addEventListener('afterprint',off);print();setTimeout(off,1500)}});
