@@ -869,7 +869,7 @@ body{position:relative}
 @media(max-width:900px){.dgw{grid-template-columns:minmax(0,1fr)}.dgside{grid-row:1;grid-template-columns:auto minmax(0,1fr);justify-items:start;text-align:left;padding:20px}.dgside .ring{width:110px;height:110px;grid-row:span 2}.ring .pv{font-size:28px}.dgside p{max-width:none}}
 @media(max-width:560px){.dgc{padding:22px}.dgans{grid-template-columns:minmax(0,1fr)}.dgans button{min-height:52px}.dgmail .row2{grid-template-columns:minmax(0,1fr)}}
 @media print{
- html.pdg body>*:not(main),html.pdg main>*:not(#diagnostico),html.pdg #diagnostico .sechead,html.pdg .dgside,html.pdg .dgact,html.pdg .dgmail,html.pdg #zbg,html.pdg canvas,html.pdg .zcur{display:none!important}
+ html.pdg body>*:not(main),html.pdg main>*:not(#diagnostico),html.pdg #diagnostico .sechead,html.pdg .dgside,html.pdg .dgact,html.pdg .dgmail,html.pdg #zbg,html.pdg canvas{display:none!important}
  html.pdg #diagnostico{padding:0;background:#fff}html.pdg .dgw{display:block}html.pdg .dgc{border:0;box-shadow:none;padding:0}
 }
 
@@ -888,20 +888,12 @@ body{position:relative}
 /* botones que se acercan al cursor */
 .mag{transition:translate .4s cubic-bezier(.2,.7,.2,1)}
 
-/* cursor que sigue: anillo con el punto de la Z */
-.zcur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid rgba(149,102,255,.75);pointer-events:none;z-index:200;opacity:0;transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s,opacity .3s;mix-blend-mode:normal}
-.zcur::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#9566FF;box-shadow:0 0 10px #9566FF}
-.zcur.on{opacity:1}
-.zcur.big{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(149,102,255,.12);border-color:rgba(149,102,255,.9)}
-.zcur.big::after{opacity:0}
-.zcur.dn{width:26px;height:26px;margin:-13px 0 0 -13px}
-
 /* transiciones al entrar: la línea antes de cada etiqueta y el título que se descubre */
 .js-anim .rv .eyebrow::before,.js-anim .eyebrow.rv::before{content:"";display:inline-block;vertical-align:middle;height:2px;width:0;margin-right:0;background:currentColor;border-radius:2px;transition:width .6s cubic-bezier(.2,.7,.2,1) .35s,margin .6s cubic-bezier(.2,.7,.2,1) .35s}
 .js-anim .rv.in .eyebrow::before,.js-anim .eyebrow.rv.in::before{width:24px;margin-right:10px}
 .js-anim .sechead.rv h2{clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.65,0,.35,1) .15s}
 .js-anim .sechead.rv.in h2{clip-path:inset(0 -4% -12% 0)}
-@media(prefers-reduced-motion:reduce){#hdots,#pdots,.zcur{display:none}}
+@media(prefers-reduced-motion:reduce){#hdots,#pdots{display:none}}
 </style>
 </head>
 <body>
@@ -2015,7 +2007,7 @@ if(!RMx){
  size();
 }
 
-/* con mouse: tarjetas que se inclinan, botones que se acercan y un cursor con el punto de la Z */
+/* con mouse: tarjetas que se inclinan y botones que se acercan */
 if(FINE&&!RMx){
  const TL='.prob,.giro,.fn,.plan,.stp,.gc,.ad';let on=null;
  const off=el=>{el.classList.remove('tilting');['--rx','--ry'].forEach(p=>el.style.removeProperty(p))};
@@ -2029,15 +2021,6 @@ if(FINE&&!RMx){
  document.querySelectorAll('.hero .btn.pri,nav .btn.pri,#kDemo,.fcta,.buy .btn.pri').forEach(b=>{b.classList.add('mag');
   b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);b.style.translate=`${Math.max(-8,Math.min(8,dx*.18)).toFixed(1)}px ${Math.max(-6,Math.min(6,dy*.3)).toFixed(1)}px`});
   b.addEventListener('pointerleave',()=>{b.style.translate=''})});
- /* cursor */
- const c=document.createElement('div');c.className='zcur';c.setAttribute('aria-hidden','true');document.body.append(c);
- let x=-100,y=-100,tx=x,ty=y,raf=0;
- const f=()=>{x+=(tx-x)*.24;y+=(ty-y)*.24;c.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;raf=Math.abs(tx-x)+Math.abs(ty-y)>.4?requestAnimationFrame(f):0};
- addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=e.clientX;ty=e.clientY;const t=e.target.closest?e.target:document.body;
-  const typing=t.closest('input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,select');c.classList.toggle('on',!typing);
-  c.classList.toggle('big',!typing&&!!t.closest('a,button,summary,label,[role=tab],input[type=range]'));if(!raf)raf=requestAnimationFrame(f)},{passive:true});
- document.documentElement.addEventListener('pointerleave',()=>c.classList.remove('on'));
- addEventListener('pointerdown',()=>c.classList.add('dn'));addEventListener('pointerup',()=>c.classList.remove('dn'));
 }
 
 /* el brillo de las secciones oscuras se desliza un poco al bajar */
