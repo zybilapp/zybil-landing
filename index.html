@@ -857,13 +857,17 @@ body{position:relative}
 .dgok{color:var(--mute);font-size:14.5px}
 .dgact{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:6px}
 .dgact .btn.gh{border-color:var(--line2)}
-.dgmail{margin-top:8px;border:1.5px dashed var(--line2);border-radius:14px;padding:18px;display:grid;gap:12px}
+.dgmail{position:relative;margin-top:8px;border:1px solid var(--line2);background:var(--card);border-radius:14px;padding:18px;display:grid;gap:12px}
 .dgmail h4{margin:0;font-size:16px;font-weight:600}
-.dgmail .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:10px;align-items:end}
+.dgmail .row2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+.dgmail .btn{justify-self:start}
+.dgmail .trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.dgmail .aviso2{font-size:13px;color:var(--mute)}.dgmail .aviso2 a{color:var(--mintd)}
+.dgmail input[aria-invalid]{border-color:var(--warn)}
+.dgmail .msg2.err{color:var(--warn)}
 .dgmail label{display:grid;gap:5px;font-size:13px;color:var(--mute);font-weight:500}
 .dgmail input{font:16px var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
 .dgmail input:focus{outline:2px solid var(--mint);outline-offset:0}
-.dgmail .pend{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--warn)}
 .dgmail .msg2{font-size:14px;color:var(--mintd);font-weight:500}.dgmail .msg2:empty{display:none}
 .dgnote{margin-top:18px;color:var(--mute);font-size:13.5px;max-width:80ch}
 @media(max-width:900px){.dgw{grid-template-columns:minmax(0,1fr)}.dgside{grid-row:1;grid-template-columns:auto minmax(0,1fr);justify-items:start;text-align:left;padding:20px}.dgside .ring{width:110px;height:110px;grid-row:span 2}.ring .pv{font-size:28px}.dgside p{max-width:none}}
@@ -1943,11 +1947,23 @@ $('cur').addEventListener('click',e=>{if(e.target.closest('button'))refresh.forE
    <p class="sum">${fill('Contestaste sí en {y} de {t}, en parte en {p} y no en {n}.',{y,t:Q.length,p:pa,n:no})}</p>
    ${gaps.length?`<h4>${_('Lo que te falta, empezando por lo más urgente')}</h4><ul class="gaps">${gaps.map(([q,v],k)=>`<li class="${v===.5?'p':''}" style="--k:${k}"><span class="cl">${q[0]}</span><b>${_(q[3])}${v===.5?' · '+_('en parte'):''}</b><span>${_(q[4])}</span></li>`).join('')}</ul>`:`<p class="dgok">${_('No te falta ningún registro de esta lista. Zybil te ayuda a mantenerlos al día sin carpetas.')}</p>`}
    <div class="dgact"><a class="btn pri" href="#demo" id="dgDemo">${_('Ver cómo lo hace Zybil')}</a><button type="button" class="btn gh" data-a="print">${_('Guardar o imprimir')}</button><button type="button" class="btn gh" data-a="again">${_('Volver a empezar')}</button></div>
-   <form class="dgmail" id="dgMail" novalidate><span class="pend">${_('Vista previa · todavía no se envía')}</span><h4>${_('Recibe tu resultado por correo')}</h4>
-    <div class="row2"><label>${_('Nombre')}<input name="n" autocomplete="name"></label><label>${_('Correo')}<input name="c" type="email" autocomplete="email" required></label><button class="btn pri" type="submit">${_('Enviarme el resultado')}</button></div><p class="msg2" role="status"></p></form></div>`;
+   <form class="dgmail" id="dgMail" novalidate><h4>${_('Recibe tu resultado por correo')}</h4><p class="dgok">${_('Te lo mandamos con lo que haría falta para cerrar cada registro.')}</p>
+    <div class="row2"><label>${_('Nombre')}<input name="n" autocomplete="name" required></label><label>${_('Empresa')}<input name="e" autocomplete="organization" required></label><label>${_('Correo')}<input name="c" type="email" autocomplete="email" required></label></div>
+    <label class="trampa" aria-hidden="true">Sitio web<input name="web" tabindex="-1" autocomplete="off"></label>
+    <button class="btn pri" type="submit">${_('Enviarme el resultado')}</button>
+    <p class="aviso2">${_('Usamos tus datos solo para mandarte tu resultado y contactarte sobre Zybil.')} <a href="/aviso-de-privacidad">${_('Aviso de privacidad')}</a></p><p class="msg2" role="status"></p></form></div>`;
   side();if(focus){const h=DC.querySelector('h3');h&&h.focus({preventScroll:true})}
   $('dgDemo').addEventListener('click',()=>{const f=$('form');const x=f&&f.querySelector('[name=x]');if(x&&!x.value.trim())x.value=fill('Hice el diagnóstico ISO 9001 y salí con {p}%. Me faltan: {g}.',{p,g:gaps.map(([q])=>_(q[3]).toLowerCase()).join(', ')||'—'})});
-  $('dgMail').addEventListener('submit',e=>{e.preventDefault();e.target.querySelector('.msg2').textContent=_('Esto es la vista previa: no se manda nada. Falta decidir cómo se envía el resultado.')})};
+  $('dgMail').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=f.querySelector('.msg2'),b=f.querySelector('button[type=submit]');
+   const bad=[...f.querySelectorAll('[required]')].find(x=>!x.value.trim()||(x.type==='email'&&!x.validity.valid));if(bad){bad.focus();bad.setAttribute('aria-invalid','true');return}
+   f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
+   const resumen=[fill('Diagnóstico ISO 9001: {p}% de preparación.',{p}),...Q.map((q,k)=>`${q[0]} · ${q[3]}: ${A[k]===1?'Sí':A[k]===.5?'En parte':'No'}`)].join('\n');
+   const d=Object.fromEntries(new FormData(f));d.o='Diagnóstico ISO';d.x=resumen;
+   const t=b.textContent;b.disabled=true;b.textContent=_('Enviando…');m.textContent='';m.classList.remove('err');
+   try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok)throw new Error(r.status);
+    f.reset();m.textContent=fill('Listo. Te escribimos a {c} con tu resultado.',{c:d.c})}
+   catch(_e){m.classList.add('err');m.textContent=_('No se pudo enviar. Intenta de nuevo o escríbenos a contacto@zybil.app.')}
+   finally{b.disabled=false;b.textContent=t}})};
  DC.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!DC.contains(b))return;const kb=e.detail===0;
   if(b.dataset.v!==undefined){A[i]=+b.dataset.v;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));side();
    setTimeout(()=>{if(i<Q.length-1){i++;ask('r',kb)}else result(kb)},RMx?0:260);return}
