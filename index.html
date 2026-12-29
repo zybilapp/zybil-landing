@@ -1395,9 +1395,9 @@ body{position:relative}
   </div>
   <p class="mty">Hecho en Monterrey, para talleres de México y de donde sea.</p>
   <div class="stats">
-    <div><b class="num"><span>1–</span><span class="cnt" data-to="2000">2,000</span></b><span>piezas por orden, con mucha mezcla de productos</span></div>
-    <div><b class="num"><span class="cnt" data-to="15">15</span></b><span>días de piloto que no cuentan para el pago</span></div>
-    <div><b class="num"><span class="cnt" data-to="0">0</span></b><span>hardware que comprar: basta un celular o una tableta</span></div>
+    <div><b class="num"><span>1–</span><span>2,000</span></b><span>piezas por orden, con mucha mezcla de productos</span></div>
+    <div><b class="num"><span>15</span></b><span>días de piloto que no cuentan para el pago</span></div>
+    <div><b class="num"><span>0</span></b><span>hardware que comprar: basta un celular o una tableta</span></div>
   </div>
 </div></section>
 
@@ -1809,10 +1809,7 @@ if(!RM&&'IntersectionObserver' in window){
  const sel='.hero .wrap>div:first-child>*,.fan,.strip .s,.sechead,.ot>*,.oz,.probs>*,.og>*,.mty,.stats>*,.how>*,.ill,.giros>*,.bens>*,.ventas,#fns>*,.mlist>*,.code,.tabs,.dash,.steps>*,.need>*,.ag>*,.vsx>*,.c3>*,.coex,.plans>*,.curbar,.faq>details,.fqg>h3,.duo>*,.demo .wrap>*';
  const els=[...document.querySelectorAll(sel)];
  els.forEach(e=>{e.classList.add('rv');const sib=[...e.parentElement.children].filter(x=>els.includes(x));e.style.setProperty('--d',Math.min(sib.indexOf(e),6)*.09+'s')});
- const fmt=n=>n.toLocaleString((document.documentElement.lang||'').startsWith('pt')?'pt-BR':'en-US');
- const count=el=>{const to=+el.dataset.to;if(!to)return;const t0=performance.now(),D=1500;el.textContent=fmt(0);
-  const step=t=>{const k=Math.min(1,(t-t0)/D),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=fmt(v);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
- const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;x.target.classList.add('in');x.target.querySelectorAll('.cnt').forEach(count);io.unobserve(x.target)}),{rootMargin:'0px 0px -6% 0px',threshold:.12});
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;x.target.classList.add('in');io.unobserve(x.target)}),{rootMargin:'0px 0px -6% 0px',threshold:.12});
  els.forEach(e=>io.observe(e));
  const sp=()=>{const h=document.documentElement,m=h.scrollHeight-h.clientHeight;pg.style.transform=`scaleX(${m>0?h.scrollTop/m:0})`};
  addEventListener('scroll',sp,{passive:true});sp();
@@ -1858,23 +1855,11 @@ else if('IntersectionObserver' in window){
 }
 
 
-/* más movimiento: números, tableros que cambian solos, linterna */
+/* más movimiento: tableros que cambian solos, linterna. Las cifras van fijas, con su valor final desde el inicio */
 if(document.documentElement.classList.contains('js-anim')){
- const NUM=/^([$±+−-]?)(\d[\d,.]*)(%| pts| h| min|k)?$/;
- const animNum=(el,dur=1100)=>{const tn=[...el.childNodes].find(n=>n.nodeType===3&&n.nodeValue.trim());if(!tn)return;
-  const s0=tn.nodeValue.trim(),m=s0.match(NUM);if(!m)return;const raw=m[2],dec=(raw.split('.')[1]||'').length;if(dec>2)return;
-  const comma=raw.includes(','),to=parseFloat(raw.replace(/,/g,''));if(!isFinite(to)||!to)return;
-  const f=v=>{let t=v.toFixed(dec);if(comma){const [x,y]=t.split('.');t=x.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(y?'.'+y:'')}return m[1]+t+(m[3]||'')};
-  const full=tn.nodeValue;let last=s0;const t0=performance.now();
-  const st=t=>{if(tn.nodeValue.trim()!==last)return;const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3),nv=k<1?f(to*e):s0;tn.nodeValue=full.replace(s0,nv);last=nv;if(k<1)requestAnimationFrame(st)};
-  requestAnimationFrame(st)};
- const seen=new WeakSet();
- const io3=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const t=x.target;t.classList.add('in');seen.add(t);
-  t.querySelectorAll('.mk .big,.kpi .big,.plan .price').forEach(e=>animNum(e));io3.unobserve(t)}),{threshold:.22});
+ const io3=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;x.target.classList.add('in');io3.unobserve(x.target)}),{threshold:.22});
  document.querySelectorAll('.how,.c3,.fan,#plans,#dash').forEach(e=>io3.observe(e));
- const dashEl=$('dash'),plansEl=$('plans');
- new MutationObserver(()=>{if(seen.has(dashEl))dashEl.querySelectorAll('.kpi .big').forEach(e=>animNum(e,800))}).observe(dashEl,{childList:true});
- new MutationObserver(()=>{if(seen.has(plansEl))plansEl.querySelectorAll('.plan .price').forEach(e=>animNum(e,700))}).observe(plansEl,{childList:true});
+ const dashEl=$('dash');
  /* los tableros cambian solos mientras se ven, hasta que el usuario toca */
  {const tb=$('tabs');let on=true,vis=false,hov=false,tm=0;
   const stop=()=>{on=false;tb.classList.remove('auto');clearInterval(tm)};
@@ -2032,7 +2017,7 @@ $('cur').addEventListener('click',e=>{if(e.target.closest('button'))refresh.forE
  const pick=(u,us)=>{let k=LIM.findIndex(([a,b])=>u<=a&&us<=b);if(k<0)k=3;const ku=LIM.findIndex(([a])=>u<=a);return{k,why:ku<0?3:ku}};
  const totHTML=v=>`${money(v)}<small>${cur} ${_('al año')}</small>`;
  const setTot=to=>{cancelAnimationFrame(anim);const el=$('kTot');if(RMx||!document.documentElement.classList.contains('js-anim')){shown=to;el.innerHTML=totHTML(to);return}
-  const from=shown,t0=performance.now(),D=600;const st=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);shown=from+(to-from)*e;el.innerHTML=totHTML(shown);if(k<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)};
+  const from=shown,t0=performance.now(),D=600;const st=t=>{const k=Math.min(1,Math.max(0,(t-t0)/D)),e=1-Math.pow(1-k,3);shown=from+(to-from)*e;el.innerHTML=totHTML(shown);if(k<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)};
  const draw=()=>{
   if(lastCur!==cur){lastCur=cur;C.querySelectorAll('.cu').forEach(x=>x.textContent=cur);C.querySelectorAll('input[data-d]').forEach(i=>{if(!touched.has(i.id))i.value=cur==='USD'?i.dataset.u:i.dataset.d})}
   const {r,sub,rows,all,base,mods,rec,recAll}=calc();
