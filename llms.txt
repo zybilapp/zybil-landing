@@ -19,7 +19,7 @@ Zybil, el software, no tiene relación con creadores de contenido, personajes de
 
 Talleres, maquilas y plantas que fabrican por pasos y con mucha mezcla de productos: maquinado CNC y convencional, pailería y estructura, soldadura, corte con plasma, ensamble y maquila. Trabaja con talleres de todo México.
 
-## Planes (precio mensual en pesos mexicanos, IVA incluido)
+## Planes (precio mensual en pesos mexicanos, más IVA)
 
 - Emprendedor: $2,999 MXN al mes, hasta 10 unidades operativas y 15 usuarios.
 - Crecimiento: $4,999 MXN al mes, de 11 a 20 unidades operativas y 30 usuarios.
